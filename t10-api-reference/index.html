@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[API Name] reference</title>
+<meta name="description" content="Reference for the [API Name] REST API: authentication and endpoints.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="[API Name] reference">
+<meta property="og:description" content="Reference for the [API Name] REST API: authentication and endpoints.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="brand" href="index.html">[Site Name]</a><nav aria-label="Main"><ul><li><a href="index.html" aria-current="page">Overview</a></li><li><a href="errors.html">Errors</a></li></ul></nav></div></header>
+<main id="main"><div class="wrap"><h1>[API Name] reference</h1><p class="lead">Base URL: <code>https://api.example.com/v1</code></p><h2>Authentication</h2><p>Send your key as a bearer token on every request.</p><pre><code>Authorization: Bearer YOUR_KEY</code></pre><h2>Endpoints</h2><section aria-labelledby="get-items"><h3 id="get-items"><span class="method get">GET</span> <code>/items</code></h3><p>List items.</p><table><thead><tr><th scope="col">Parameter</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody><tr><td><code>[param]</code></td><td>string</td><td>[Description. Mark required or optional.]</td></tr></tbody></table><h4>Example</h4><pre><code>curl -X GET https://api.example.com/items \
+  -H "Authorization: Bearer YOUR_KEY"</code></pre><h4>Response</h4><pre><code>{ "id": "[value]" }</code></pre></section><section aria-labelledby="post-items"><h3 id="post-items"><span class="method post">POST</span> <code>/items</code></h3><p>Create an item.</p><table><thead><tr><th scope="col">Parameter</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody><tr><td><code>[param]</code></td><td>string</td><td>[Description. Mark required or optional.]</td></tr></tbody></table><h4>Example</h4><pre><code>curl -X POST https://api.example.com/items \
+  -H "Authorization: Bearer YOUR_KEY"</code></pre><h4>Response</h4><pre><code>{ "id": "[value]" }</code></pre></section><section aria-labelledby="delete-items-{id}"><h3 id="delete-items-{id}"><span class="method delete">DELETE</span> <code>/items/{id}</code></h3><p>Delete an item.</p><table><thead><tr><th scope="col">Parameter</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody><tr><td><code>[param]</code></td><td>string</td><td>[Description. Mark required or optional.]</td></tr></tbody></table><h4>Example</h4><pre><code>curl -X DELETE https://api.example.com/items/{id} \
+  -H "Authorization: Bearer YOUR_KEY"</code></pre><h4>Response</h4><pre><code>{ "id": "[value]" }</code></pre></section><p>See <a href="errors.html">errors</a>.</p></div></main>
+<footer class="site"><div class="wrap"><p>[Your Name or Project] &middot; sample content, replace me</p><p>Demo made by <a href="https://agentsites.org">Agent Sites</a>. Free starter template: remove this line when you make it your own.</p></div></footer>
+</body>
+</html>
