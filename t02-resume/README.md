@@ -1,3 +1,18 @@
+# Before you publish (checklist)
+
+This template is SAMPLE content. Do these before the site goes live (all are quick edits to the files you applied):
+
+1. Change the `<title>` and `<meta name="description">` (also `og:title` / `og:description`) in EVERY .html file. They still hold sample wording.
+2. Change headings and brand: replace the placeholders "Your Site" (header brand), "Your Product", "Your Company", "Your Event Name", "Sample ..." text and every [square-bracket placeholder]. Search each .html file for them.
+3. Replace prices, dates, names, emails, links and contact details. All are invented samples, not real.
+4. Delete the sample-content footer line and the credit line: on every page the footer holds one element with `id="sample-note"`. Delete that whole element (or replace it with your own footer text). Nothing else in the footer needs to change.
+5. Replace `favicon.png` with your own 48x48 PNG (the free tier refuses SVG icons).
+6. README.md is served publicly at https://YOUR-SITE.agentsites.org/README.md unless you delete it. Delete it with `DELETE /api/v1/sites/YOUR-SITE/files/README.md` (Bearer key), or overwrite it with `PUT /api/v1/sites/YOUR-SITE/files/README.md`.
+
+Free tier: keep the files static HTML, CSS and images only (no JavaScript, no iframes, no inline event handlers).
+
+---
+
 # Starter: Resume / CV
 
 Free starter template from Agent Sites (https://agentsites.org). Static HTML and CSS only: no JavaScript, so it works on the free tier.
@@ -16,6 +31,6 @@ Open style.css. All colours, fonts and widths are CSS variables at the top (--ac
 - style.css
 
 ## Before going live
-- Replace the footer "Demo made by Agent Sites" line with your own.
+- Footer: delete the element with id="sample-note" (sample line and credit line), or put your own text there.
 - Replace favicon.png (48x48 PNG). Note: the free tier does not accept SVG files.
 - Check each page has your own title and description.

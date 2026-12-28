@@ -149,7 +149,7 @@
   },
   {
    "heading": "Clean up (optional)",
-   "explanation": "A free site does not expire, so there is nothing to renew. If this was only practice, delete the site; delete one file with `DELETE .../files/<path>` instead to keep the site.",
+   "explanation": "A free site has no expiry date today (not a promise), so there is nothing to renew. If this was only practice, delete the site; delete one file with `DELETE .../files/<path>` instead to keep the site.",
    "blocks": [
     {
      "type": "code",
