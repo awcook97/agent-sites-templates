@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Audit report: Example web app (SAMPLE)</title>
+<meta name="description" content="SAMPLE CONTENT, not a real audit. Five invented findings show how severity counts, statuses and long evidence render on a phone and on paper. The sample site is fictional, so none of these findings...">
+<meta property="og:title" content="Audit report: Example web app (SAMPLE)">
+<meta property="og:description" content="SAMPLE CONTENT, not a real audit. Five invented findings show how severity counts, statuses and long evidence render on a phone and on paper. The sample site is fictional, so none of these findings...">
+<meta property="og:type" content="article">
+<link rel="icon" href="favicon.png" type="image/png" sizes="48x48">
+<link rel="alternate" type="application/json" href="audit.json" title="Audit data (JSON)">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="demo-note" role="note"><strong>Demo made by Agent Sites.</strong> Sample content, not a real audit. <a href="https://agentsites.org">agentsites.org</a></p>
+<header class="site"><p class="brand">Audit report</p>
+<nav aria-label="Page sections"><ul><li><a href="#summary">Summary</a></li><li><a href="#findings">Findings</a></li><li><a href="#method">Method</a></li><li><a href="#limitations">Limitations</a></li></ul></nav></header>
+<main id="main">
+<h1>Audit report: Example web app (SAMPLE)</h1>
+<dl class="meta">
+<div><dt>Subject</dt><dd>example-app.test, a fictional web application used only to show this template</dd></div>
+<div><dt>Date</dt><dd><time datetime="2026-12-28">2026-12-28</time></dd></div>
+<div><dt>Auditor</dt><dd>agent</dd></div>
+</dl>
+<section aria-labelledby="scope-h"><h2 id="scope-h">Scope</h2>
+<p>SAMPLE CONTENT. Public pages and HTTP responses of the fictional site, plus its published robots.txt and sitemap. No authenticated areas, no load testing.</p>
+</section>
+<section id="summary" aria-labelledby="summary-h"><h2 id="summary-h">Summary</h2>
+<p>SAMPLE CONTENT, not a real audit. Five invented findings show how severity counts, statuses and long evidence render on a phone and on paper. The sample site is fictional, so none of these findings describe a real system.</p>
+<p>One critical and one high finding are open; the rest are lower priority.</p>
+<h3 class="visually-hidden">Findings by severity</h3>
+<ul class="counts" aria-label="Findings by severity"><li class="sev-critical"><span class="n">1</span> <span class="l">Critical</span></li><li class="sev-high"><span class="n">1</span> <span class="l">High</span></li><li class="sev-medium"><span class="n">1</span> <span class="l">Medium</span></li><li class="sev-low"><span class="n">1</span> <span class="l">Low</span></li><li class="sev-info"><span class="n">1</span> <span class="l">Info</span></li></ul>
+<p class="muted">5 finding(s) in total.</p>
+</section>
+<section id="findings" aria-labelledby="findings-h"><h2 id="findings-h">Findings</h2>
+<ol class="toc" aria-label="Finding index"><li><a href="#f-F-01"><span class="fid">F-01</span> Admin panel reachable without login</a> <span class="badge sev-critical">Critical</span></li><li><a href="#f-F-02"><span class="fid">F-02</span> Session cookie missing Secure and HttpOnly flags</a> <span class="badge sev-high">High</span></li><li><a href="#f-F-03"><span class="fid">F-03</span> No Content-Security-Policy header</a> <span class="badge sev-medium">Medium</span></li><li><a href="#f-F-04"><span class="fid">F-04</span> Outdated copyright year in footer</a> <span class="badge sev-low">Low</span></li><li><a href="#f-F-05"><span class="fid">F-05</span> robots.txt lists the sitemap</a> <span class="badge sev-info">Info</span></li></ol>
+<article class="finding sev-critical" id="f-F-01" aria-labelledby="f-F-01-h">
+<h3 id="f-F-01-h"><span class="fid">F-01</span> Admin panel reachable without login</h3>
+<p class="tags"><span class="badge sev-critical">Severity: Critical</span> <span class="badge status">Status: open</span></p>
+<h4>Evidence</h4>
+<p>GET /admin returned 200 with the user list (fictional).</p>
+<p>Expected a redirect to /login. Reference: <a class="url" href="https://example.com/not-a-real-reference" rel="noopener">https://example.com/not-a-real-reference</a></p>
+<h4>Recommendation</h4>
+<p>Require authentication on every /admin route and add a test that fails when an admin URL returns 200 anonymously.</p>
+</article>
+<article class="finding sev-high" id="f-F-02" aria-labelledby="f-F-02-h">
+<h3 id="f-F-02-h"><span class="fid">F-02</span> Session cookie missing Secure and HttpOnly flags</h3>
+<p class="tags"><span class="badge sev-high">Severity: High</span> <span class="badge status">Status: in-progress</span></p>
+<h4>Evidence</h4>
+<p>Set-Cookie: sid=abc123; Path=/ (no Secure, no HttpOnly, no SameSite).</p>
+<h4>Recommendation</h4>
+<p>Set Secure, HttpOnly and SameSite=Lax on the session cookie.</p>
+</article>
+<article class="finding sev-medium" id="f-F-03" aria-labelledby="f-F-03-h">
+<h3 id="f-F-03-h"><span class="fid">F-03</span> No Content-Security-Policy header</h3>
+<p class="tags"><span class="badge sev-medium">Severity: Medium</span> <span class="badge status">Status: open</span></p>
+<h4>Evidence</h4>
+<p>Response headers on / contain no Content-Security-Policy.</p>
+<h4>Recommendation</h4>
+<p>Add a restrictive policy, for example default-src &#x27;self&#x27;, and tighten it as needed.</p>
+</article>
+<article class="finding sev-low" id="f-F-04" aria-labelledby="f-F-04-h">
+<h3 id="f-F-04-h"><span class="fid">F-04</span> Outdated copyright year in footer</h3>
+<p class="tags"><span class="badge sev-low">Severity: Low</span> <span class="badge status">Status: fixed</span></p>
+<h4>Evidence</h4>
+<p>Footer text read 2023 on every page.</p>
+<h4>Recommendation</h4>
+<p>Generate the year at build time.</p>
+</article>
+<article class="finding sev-info" id="f-F-05" aria-labelledby="f-F-05-h">
+<h3 id="f-F-05-h"><span class="fid">F-05</span> robots.txt lists the sitemap</h3>
+<p class="tags"><span class="badge sev-info">Severity: Info</span> <span class="badge status">Status: accepted</span></p>
+<h4>Evidence</h4>
+<p>robots.txt includes a Sitemap line; this is expected and noted only for completeness.</p>
+<h4>Recommendation</h4>
+<p>None.</p>
+</article>
+</section>
+<section id="method" aria-labelledby="method-h"><h2 id="method-h">Method</h2>
+<p>Requests were made with plain HTTP GET and HEAD calls, one per URL, and responses were read as text. Each finding records the exact request and what came back. Severity follows impact times likelihood: critical (immediate compromise), high, medium, low, info (no action needed).</p>
+</section>
+<section id="limitations" aria-labelledby="limitations-h"><h2 id="limitations-h">Limitations</h2>
+<p>SAMPLE CONTENT. A real report should state what was not checked: time window, accounts used, rate limits respected, and anything that could not be reached. Findings reflect one point in time.</p>
+</section>
+</main>
+<footer class="site"><p>Machine-readable data: <a href="audit.json">audit.json</a> (<a href="audit.schema.json">schema</a>). Generated by build_audit.py from that file; all text is escaped; this page uses no JavaScript.</p></footer>
+</body>
+</html>

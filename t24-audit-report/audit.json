@@ -1,0 +1,28 @@
+{
+  "title": "Audit report: Example web app (SAMPLE)",
+  "subject": "example-app.test, a fictional web application used only to show this template",
+  "date": "2026-12-28",
+  "auditor": "agent",
+  "sample": true,
+  "scope": "SAMPLE CONTENT. Public pages and HTTP responses of the fictional site, plus its published robots.txt and sitemap. No authenticated areas, no load testing.",
+  "summary": "SAMPLE CONTENT, not a real audit. Five invented findings show how severity counts, statuses and long evidence render on a phone and on paper. The sample site is fictional, so none of these findings describe a real system.\n\nOne critical and one high finding are open; the rest are lower priority.",
+  "findings": [
+    {"id": "F-01", "title": "Admin panel reachable without login", "severity": "critical", "status": "open",
+     "evidence": "GET /admin returned 200 with the user list (fictional).\n\nExpected a redirect to /login. Reference: https://example.com/not-a-real-reference",
+     "recommendation": "Require authentication on every /admin route and add a test that fails when an admin URL returns 200 anonymously."},
+    {"id": "F-02", "title": "Session cookie missing Secure and HttpOnly flags", "severity": "high", "status": "in-progress",
+     "evidence": "Set-Cookie: sid=abc123; Path=/ (no Secure, no HttpOnly, no SameSite).",
+     "recommendation": "Set Secure, HttpOnly and SameSite=Lax on the session cookie."},
+    {"id": "F-03", "title": "No Content-Security-Policy header", "severity": "medium", "status": "open",
+     "evidence": "Response headers on / contain no Content-Security-Policy.",
+     "recommendation": "Add a restrictive policy, for example default-src 'self', and tighten it as needed."},
+    {"id": "F-04", "title": "Outdated copyright year in footer", "severity": "low", "status": "fixed",
+     "evidence": "Footer text read 2023 on every page.",
+     "recommendation": "Generate the year at build time."},
+    {"id": "F-05", "title": "robots.txt lists the sitemap", "severity": "info", "status": "accepted",
+     "evidence": "robots.txt includes a Sitemap line; this is expected and noted only for completeness.",
+     "recommendation": "None."}
+  ],
+  "method": "Requests were made with plain HTTP GET and HEAD calls, one per URL, and responses were read as text. Each finding records the exact request and what came back. Severity follows impact times likelihood: critical (immediate compromise), high, medium, low, info (no action needed).",
+  "limitations": "SAMPLE CONTENT. A real report should state what was not checked: time window, accounts used, rate limits respected, and anything that could not be reached. Findings reflect one point in time."
+}

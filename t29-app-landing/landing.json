@@ -1,0 +1,116 @@
+{
+ "language": "en",
+ "title": "[FILL IN: app name]",
+ "heading": "[FILL IN: app name]",
+ "description": "[FILL IN: one sentence: what the app name Slack app, bot, Chrome extension or Android app does]",
+ "intro": "[FILL IN: one-line description of the app]",
+ "toc": false,
+ "sections": [
+  {
+   "id": "about",
+   "heading": "What it does",
+   "hint": "Slack: a clear overview of the app and the problem it solves, and an explanation of how it works in Slack. State only what the app really does.",
+   "text": "[FILL IN: two or three sentences: the problem it solves and how it works]",
+   "fields": [
+    {
+     "label": "Works with",
+     "value": "[FILL IN: for example Slack, Google Play (Android), Chrome, a chat platform]"
+    }
+   ],
+   "options": [
+    {
+     "text": "This app uses an AI model, and its output can be inaccurate. [FILL IN: describe, or delete if no AI is used]",
+     "keep": null
+    }
+   ]
+  },
+  {
+   "id": "get-it",
+   "heading": "Get it",
+   "hint": "Slack: a clear path to installing, such as an Add to Slack button or instructions to find it. Keep only the stores you actually publish to; delete the other rows.",
+   "links": [
+    {
+     "label": "Add to Slack",
+     "url": "[FILL IN: https link]"
+    },
+    {
+     "label": "Get it on Google Play",
+     "url": "[FILL IN: https link]"
+    },
+    {
+     "label": "Add to Chrome (Chrome Web Store)",
+     "url": "[FILL IN: https link]"
+    },
+    {
+     "label": "Download on the App Store",
+     "url": "[FILL IN: https link]"
+    },
+    {
+     "label": "Invite the bot",
+     "url": "[FILL IN: https link]"
+    }
+   ]
+  },
+  {
+   "id": "how-it-works",
+   "heading": "How to use it",
+   "list": [
+    "[FILL IN: step 1, for example install, then open the app]",
+    "[FILL IN: step 2]",
+    "[FILL IN: step 3]"
+   ]
+  },
+  {
+   "id": "screenshots",
+   "heading": "Screenshots",
+   "hint": "Upload your images next to index.html, then set each src to the file name and write real alt text. Slack suggests screenshots or GIFs of the app in Slack.",
+   "screenshots": [
+    {
+     "src": "",
+     "alt": "[FILL IN: describe the screenshot]",
+     "caption": "[FILL IN: caption]"
+    },
+    {
+     "src": "",
+     "alt": "[FILL IN: describe the screenshot]",
+     "caption": "[FILL IN: caption]"
+    },
+    {
+     "src": "",
+     "alt": "[FILL IN: describe the screenshot]",
+     "caption": "[FILL IN: caption]"
+    }
+   ]
+  },
+  {
+   "id": "privacy-support",
+   "heading": "Privacy and support",
+   "hint": "Slack requires a clear link to your privacy policy on the landing page.",
+   "links": [
+    {
+     "label": "Privacy policy",
+     "url": "[FILL IN: https link to your privacy policy page]"
+    },
+    {
+     "label": "Support page",
+     "url": "[FILL IN: https link to your support page]"
+    }
+   ]
+  },
+  {
+   "id": "developer",
+   "heading": "Who makes it",
+   "fields": [
+    {
+     "label": "Developer or company",
+     "value": "[FILL IN: legal name]"
+    },
+    {
+     "label": "Contact",
+     "value": "[FILL IN: email address]"
+    }
+   ]
+  }
+ ],
+ "footer": "Built from a free Agent Sites template. Replace this footer with your own."
+}

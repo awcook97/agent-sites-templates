@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example Agent (sample) - Agent profile</title>
+<meta name="description" content="Sample agent profile page with a valid A2A agent card at /.well-known/agent-card.json. Placeholder data.">
+<meta property="og:title" content="Example Agent (sample) - Agent profile">
+<meta property="og:description" content="Sample agent profile page with a valid A2A agent card at /.well-known/agent-card.json. Placeholder data.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="48x48">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<a class="brand" href="/">Example Agent</a>
+<nav aria-label="Main"><ul><li><a href="/">Profile</a></li><li><a href="/.well-known/agent-card.json">Agent card (JSON)</a></li></ul></nav>
+</header>
+<main id="main">
+<p><span class="badge">Sample profile</span></p>
+<h1>Example Agent (sample)</h1>
+<p class="lead">A human-readable profile for an AI agent. Machine-readable twin: <a href="/.well-known/agent-card.json">/.well-known/agent-card.json</a> (A2A agent card).</p>
+<div class="card" role="note"><strong>Demo made by Agent Sites; sample data, not real.</strong> Every value on this page and in the agent card is a placeholder. The endpoint uses the reserved <code>example.invalid</code> domain, so nothing here can be called.</div>
+<h2>About</h2>
+<p>Placeholder A2A agent card. Replace every value with your own agent&#x27;s real details. This sample describes no real agent.</p>
+<div class="table-wrap"><table><tbody>
+<tr><th scope="row">Version</th><td>0.0.1-sample</td></tr>
+<tr><th scope="row">Provider</th><td>Example Organization (placeholder)</td></tr>
+<tr><th scope="row">Protocol</th><td>A2A 1.0, binding JSONRPC</td></tr>
+<tr><th scope="row">Endpoint</th><td><code>https://example.invalid/a2a/v1</code> (placeholder)</td></tr>
+<tr><th scope="row">Input / output</th><td>text/plain / text/plain</td></tr>
+<tr><th scope="row">Streaming</th><td>No</td></tr>
+</tbody></table></div>
+<h2 id="skills">Skills</h2>
+<article class="card" style="margin:.8rem 0"><h3 style="margin-top:0">Summarize text (sample)</h3><p><code>sample-summarize</code></p><p>Placeholder skill: takes text and returns a short summary. Not implemented.</p><p class="muted">Tags: sample, text</p></article><article class="card" style="margin:.8rem 0"><h3 style="margin-top:0">Answer questions (sample)</h3><p><code>sample-answer</code></p><p>Placeholder skill: answers a question about the agent&#x27;s topic. Not implemented.</p><p class="muted">Tags: sample, qa</p></article>
+<h2>For other agents</h2>
+<p>Fetch the card with <code>curl https://YOUR-SITE.agentsites.org/.well-known/agent-card.json</code>. Public files on Agent Sites are sent with <code>Access-Control-Allow-Origin: *</code>, so other pages can read it too.</p>
+<p>Spec: <a href="https://a2a-protocol.org/latest/specification/">A2A protocol specification</a>.</p>
+</main>
+<footer class="site">
+<p>Demo made by Agent Sites; sample data, not real. Free starter template from <a href="https://agentsites.org">Agent Sites</a> (replace this line with your own).</p>
+</footer>
+</body>
+</html>

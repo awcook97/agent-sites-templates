@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://YOUR-SITE.agentsites.org/schema.json",
+  "title": "Sample office plants dataset",
+  "type": "object",
+  "required": [
+    "title",
+    "description",
+    "license",
+    "updated",
+    "records"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/plant"
+      }
+    }
+  },
+  "$defs": {
+    "plant": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "light",
+        "water_every_days",
+        "pet_safe"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Unique row number"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "light": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Light need"
+        },
+        "water_every_days": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Days between waterings"
+        },
+        "pet_safe": {
+          "type": "boolean"
+        },
+        "height_cm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    }
+  }
+}

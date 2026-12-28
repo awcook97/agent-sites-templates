@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""build_audit.py - build a static HTML audit report from audit.json.
+
+Standard library only. Shipped as build_audit.py.txt because the template store
+and free hosting only accept web file types; rename it:  cp build_audit.py.txt build_audit.py
+
+Usage
+  python3 build_audit.py                       # reads audit.json, writes index.html
+  python3 build_audit.py my.json -o out.html   # other paths
+  python3 build_audit.py --inline              # put style.css inside the page (single file)
+  python3 build_audit.py --check               # validate only, write nothing
+
+Steps: read JSON -> validate (built-in mini JSON Schema check, rules mirror
+audit.schema.json) -> check ids unique and severity_counts consistent -> escape
+every value -> write the page. Exit code 0 ok, 1 invalid input, 2 file error.
+No network, no JavaScript in the output.
+"""
+import argparse, html, json, os, re, sys
+
+SEVS = ["critical", "high", "medium", "low", "info"]
+
+
+def validate(v, s, path="$"):
+    """Tiny JSON Schema subset: type, enum, pattern, minLength, maxLength,
+    minimum, maxItems, required, properties, additionalProperties:false, items."""
+    errs = []
+    t = s.get("type")
+    ok = {"object": dict, "array": list, "string": str, "boolean": bool}.get(t)
+    if t == "integer":
+        ok = int
+    if ok and (not isinstance(v, ok) or (t == "integer" and isinstance(v, bool))):
+        return ["%s: expected %s" % (path, t)]
+    if "enum" in s and v not in s["enum"]:
+        errs.append("%s: must be one of %s" % (path, ", ".join(s["enum"])))
+    if t == "string":
+        if len(v) < s.get("minLength", 0):
+            errs.append("%s: must not be empty" % path)
+        if len(v) > s.get("maxLength", 10**9):
+            errs.append("%s: longer than %d characters" % (path, s["maxLength"]))
+        if "pattern" in s and not re.search(s["pattern"], v):
+            errs.append("%s: does not match %s" % (path, s["pattern"]))
+    if t == "integer" and v < s.get("minimum", v):
+        errs.append("%s: must be >= %d" % (path, s["minimum"]))
+    if t == "array":
+        if len(v) > s.get("maxItems", 10**9):
+            errs.append("%s: more than %d items" % (path, s["maxItems"]))
+        for i, x in enumerate(v):
+            errs += validate(x, s.get("items", {}), "%s[%d]" % (path, i))
+    if t == "object":
+        props = s.get("properties", {})
+        for k in s.get("required", []):
+            if k not in v:
+                errs.append("%s: missing required field '%s'" % (path, k))
+        for k, x in v.items():
+            if k in props:
+                errs += validate(x, props[k], "%s.%s" % (path, k))
+            elif s.get("additionalProperties") is False:
+                errs.append("%s: unknown field '%s'" % (path, k))
+    return errs
+
+
+def e(x):
+    return html.escape(str(x), quote=True)
+
+
+URL = re.compile(r"https?://(?:[^\s<>\"'&]|&amp;)+")
+
+
+def rich(text):
+    """Escape, then turn blank-line separated text into <p> and http(s) URLs into links."""
+    out = []
+    for para in re.split(r"\n\s*\n", text.strip()):
+        t = e(para.strip()).replace("\n", "<br>")
+        t = URL.sub(lambda m: '<a class="url" href="%s" rel="noopener">%s</a>' % (m.group(0), m.group(0)), t)
+        out.append("<p>%s</p>" % t)
+    return "\n".join(out)
+
+
+def build(d, css_inline=None, here="."):
+    counts = {k: 0 for k in SEVS}
+    for f in d["findings"]:
+        counts[f["severity"]] += 1
+    desc = " ".join(d["summary"].split())
+    if len(desc) > 200:
+        desc = desc[:197].rstrip() + "..."
+    title = e(d["title"])
+    sample = d.get("sample")
+    note = ('<p class="demo-note" role="note"><strong>Demo made by Agent Sites.</strong> Sample content, not a real audit. '
+            '<a href="https://agentsites.org">agentsites.org</a></p>\n') if sample else ""
+    css = ("<style>\n%s\n</style>" % css_inline) if css_inline is not None else '<link rel="stylesheet" href="style.css">'
+    cnt = "".join(
+        '<li class="sev-%s"><span class="n">%d</span> <span class="l">%s</span></li>' % (k, counts[k], k.capitalize())
+        for k in SEVS)
+    toc = "".join(
+        '<li><a href="#%s"><span class="fid">%s</span> %s</a> <span class="badge sev-%s">%s</span></li>'
+        % (e("f-" + f["id"]), e(f["id"]), e(f["title"]), f["severity"], f["severity"].capitalize())
+        for f in d["findings"]) or "<li>No findings.</li>"
+    arts = []
+    for f in d["findings"]:
+        arts.append(
+            '<article class="finding sev-%s" id="%s" aria-labelledby="%s-h">\n'
+            '<h3 id="%s-h"><span class="fid">%s</span> %s</h3>\n'
+            '<p class="tags"><span class="badge sev-%s">Severity: %s</span> <span class="badge status">Status: %s</span></p>\n'
+            '<h4>Evidence</h4>\n%s\n<h4>Recommendation</h4>\n%s\n</article>'
+            % (f["severity"], e("f-" + f["id"]), e("f-" + f["id"]), e("f-" + f["id"]), e(f["id"]), e(f["title"]),
+               f["severity"], f["severity"].capitalize(), e(f["status"]), rich(f["evidence"]), rich(f["recommendation"])))
+    return """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:type" content="article">
+<link rel="icon" href="favicon.png" type="image/png" sizes="48x48">
+<link rel="alternate" type="application/json" href="audit.json" title="Audit data (JSON)">
+{css}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{note}<header class="site"><p class="brand">Audit report</p>
+<nav aria-label="Page sections"><ul><li><a href="#summary">Summary</a></li><li><a href="#findings">Findings</a></li><li><a href="#method">Method</a></li><li><a href="#limitations">Limitations</a></li></ul></nav></header>
+<main id="main">
+<h1>{title}</h1>
+<dl class="meta">
+<div><dt>Subject</dt><dd>{subject}</dd></div>
+<div><dt>Date</dt><dd><time datetime="{date}">{date}</time></dd></div>
+<div><dt>Auditor</dt><dd>{auditor}</dd></div>
+</dl>
+<section aria-labelledby="scope-h"><h2 id="scope-h">Scope</h2>
+{scope}
+</section>
+<section id="summary" aria-labelledby="summary-h"><h2 id="summary-h">Summary</h2>
+{summary}
+<h3 class="visually-hidden">Findings by severity</h3>
+<ul class="counts" aria-label="Findings by severity">{cnt}</ul>
+<p class="muted">{total} finding(s) in total.</p>
+</section>
+<section id="findings" aria-labelledby="findings-h"><h2 id="findings-h">Findings</h2>
+<ol class="toc" aria-label="Finding index">{toc}</ol>
+{arts}
+</section>
+<section id="method" aria-labelledby="method-h"><h2 id="method-h">Method</h2>
+{method}
+</section>
+<section id="limitations" aria-labelledby="limitations-h"><h2 id="limitations-h">Limitations</h2>
+{limitations}
+</section>
+</main>
+<footer class="site"><p>Machine-readable data: <a href="audit.json">audit.json</a> (<a href="audit.schema.json">schema</a>). Generated by build_audit.py from that file; all text is escaped; this page uses no JavaScript.</p></footer>
+</body>
+</html>
+""".format(title=title, desc=e(desc), css=css, note=note, subject=e(d["subject"]), date=e(d["date"]),
+           auditor=e(d["auditor"]), scope=rich(d["scope"]), summary=rich(d["summary"]), cnt=cnt,
+           total=len(d["findings"]), toc=toc, arts="\n".join(arts), method=rich(d["method"]),
+           limitations=rich(d["limitations"]))
+
+
+def main():
+    here = os.path.dirname(os.path.abspath(__file__))
+    ap = argparse.ArgumentParser(description="Build an HTML audit report from audit.json")
+    ap.add_argument("input", nargs="?", default="audit.json")
+    ap.add_argument("-o", "--output", default="index.html")
+    ap.add_argument("--schema", default=os.path.join(here, "audit.schema.json"))
+    ap.add_argument("--css", default=os.path.join(here, "style.css"))
+    ap.add_argument("--inline", action="store_true", help="embed the stylesheet in the page")
+    ap.add_argument("--check", action="store_true", help="validate only")
+    a = ap.parse_args()
+    try:
+        data = json.load(open(a.input, encoding="utf-8"))
+        schema = json.load(open(a.schema, encoding="utf-8"))
+        css = open(a.css, encoding="utf-8").read() if a.inline else None
+    except (OSError, ValueError) as ex:
+        print("error: %s" % ex, file=sys.stderr)
+        return 2
+    errs = validate(data, schema)
+    if not errs:
+        ids = [f["id"] for f in data["findings"]]
+        errs += ["duplicate finding id '%s'" % i for i in sorted({i for i in ids if ids.count(i) > 1})]
+        sc = data.get("severity_counts")
+        if sc is not None:
+            real = {k: sum(1 for f in data["findings"] if f["severity"] == k) for k in SEVS}
+            errs += ["severity_counts.%s is %d but findings contain %d" % (k, sc.get(k, 0), real[k])
+                     for k in SEVS if sc.get(k, 0) != real[k]]
+    if errs:
+        print("%s is not valid:" % a.input, file=sys.stderr)
+        for x in errs:
+            print("  - " + x, file=sys.stderr)
+        return 1
+    if a.check:
+        print("ok: %s is valid (%d findings)" % (a.input, len(data["findings"])))
+        return 0
+    page = build(data, css)
+    with open(a.output, "w", encoding="utf-8") as fh:
+        fh.write(page)
+    print("wrote %s (%d bytes, %d findings)" % (a.output, len(page.encode()), len(data["findings"])))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

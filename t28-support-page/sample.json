@@ -1,0 +1,96 @@
+{
+ "language": "en",
+ "title": "Support for Sample App",
+ "heading": "Support for Sample App",
+ "description": "Sample support page for Sample App, a made-up Slack app, Google Play app, Chrome extension and bot: contact, response time, FAQ and bug reports. Demo of the free Agent Sites template.",
+ "intro": "This is a demo. Sample App does not exist and nobody will answer mail sent to it. The yellow blanks show what a real developer must fill in.",
+ "updated": "2026-12-28 (demo)",
+ "sections": [
+  {
+   "id": "contact",
+   "heading": "Contact support",
+   "fields": [
+    {
+     "label": "Email",
+     "value": "[FILL IN: support email address]"
+    },
+    {
+     "label": "Contact form (optional)",
+     "value": "[FILL IN: https link, or delete this row]"
+    },
+    {
+     "label": "Other channels (optional)",
+     "value": "[FILL IN: for example public issue tracker, or delete this row]"
+    }
+   ]
+  },
+  {
+   "id": "response-time",
+   "heading": "Response time",
+   "fields": [
+    {
+     "label": "We aim to reply within",
+     "value": "[FILL IN: response time you can keep]"
+    },
+    {
+     "label": "Support hours and time zone",
+     "value": "[FILL IN: hours and time zone]"
+    }
+   ]
+  },
+  {
+   "id": "faq",
+   "heading": "Frequently asked questions",
+   "faq": [
+    {
+     "q": "[FILL IN: How do I install the app?]",
+     "a": "[FILL IN: answer, with the install link]"
+    },
+    {
+     "q": "[FILL IN: How do I remove or uninstall it?]",
+     "a": "[FILL IN: answer]"
+    },
+    {
+     "q": "[FILL IN: How do I request deletion of my data?]",
+     "a": "[FILL IN: answer, and link the deletion section of your privacy policy]"
+    },
+    {
+     "q": "[FILL IN: another common question]",
+     "a": "[FILL IN: answer]"
+    }
+   ]
+  },
+  {
+   "id": "report-bug",
+   "heading": "How to report a bug",
+   "text": "Send bug reports to: [FILL IN: email address or issue tracker link]. Please include:",
+   "list": [
+    "What you were trying to do.",
+    "What you expected to happen.",
+    "What happened instead, with any error text.",
+    "The app version and where you use it (for example workspace type, browser, or phone model).",
+    "Do not send passwords or other secrets."
+   ]
+  },
+  {
+   "id": "privacy-link",
+   "heading": "Privacy policy and app page",
+   "links": [
+    {
+     "label": "Privacy policy (demo)",
+     "url": "https://demo-privacy-policy.agentsites.org/"
+    },
+    {
+     "label": "App landing page (demo)",
+     "url": "https://demo-app-landing.agentsites.org/"
+    }
+   ]
+  }
+ ],
+ "footer": "Demo made by Agent Sites from the free template Starter: Support page. Replace the footer with your own.",
+ "site_url": "https://demo-support-page.agentsites.org/",
+ "notice": {
+  "text": "Demo made by Agent Sites, sample content, not a real app or policy. Visit agentsites.org",
+  "url": "https://agentsites.org/"
+ }
+}

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy for [FILL IN: app name]</title>
+<meta name="description" content="[FILL IN: one sentence, for example: Privacy policy for the app name Slack app, bot, Chrome extension or Android app]">
+<meta property="og:title" content="Privacy policy for [FILL IN: app name]">
+<meta property="og:type" content="website">
+<meta property="og:description" content="[FILL IN: one sentence, for example: Privacy policy for the app name Slack app, bot, Chrome extension or Android app]">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.png" type="image/png" sizes="48x48">
+<style>
+:root{--bg:#fff;--surface:#f4f6fb;--text:#16181d;--muted:#4f5766;--border:#d3d9e6;--accent:#1d4aa8;--accent-text:#fff;--fill-bg:#fff1b8;--fill-fg:#5c3d00;--fill-b:#b57a00;--hint:#eef2fb;--max:46rem;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#12141a;--surface:#1b1e27;--text:#e9ecf3;--muted:#a9b1c1;--border:#323849;--accent:#8fb0ff;--accent-text:#0b1020;--fill-bg:#4a3600;--fill-fg:#ffe9a8;--fill-b:#e0a526;--hint:#1a2133}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.65 var(--font)}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-text);padding:.5rem 1rem;z-index:9}
+.skip:focus{left:0}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.banner{margin:0;padding:.6rem 1.25rem;background:var(--surface);border-bottom:1px solid var(--border);text-align:center;font-size:.95rem}
+.banner.example{background:var(--fill-bg);color:var(--fill-fg);border-bottom:2px solid var(--fill-b);font-weight:600}
+main,header.top,footer{max-width:var(--max);margin:0 auto;padding-left:1.25rem;padding-right:1.25rem}
+header.top{padding-top:1.5rem}
+main{padding-bottom:2rem}
+h1{font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.15;margin:.2em 0 .4em;overflow-wrap:anywhere}
+h2{font-size:1.35rem;margin:2rem 0 .6rem;padding-top:.5rem;border-top:1px solid var(--border)}
+h3{font-size:1.1rem;margin:1rem 0 .3rem}
+.lead{font-size:1.12rem;color:var(--muted);margin:0 0 1rem}
+mark.fill{background:var(--fill-bg);color:var(--fill-fg);border:1px dashed var(--fill-b);border-radius:4px;padding:0 .3em;font-weight:600;overflow-wrap:anywhere}
+.nolink{overflow-wrap:anywhere}
+nav.toc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.8rem 1.1rem;margin:1.2rem 0}
+nav.toc h2{font-size:1.05rem;margin:0 0 .3rem;padding:0;border:0}
+nav.toc ul{margin:.2rem 0;padding-left:1.3rem}
+nav.toc li{margin:.25rem 0}
+dl.fields{display:grid;grid-template-columns:max-content 1fr;gap:.3rem 1rem;margin:.8rem 0;padding:.9rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:10px}
+dl.fields dt{font-weight:600}
+dl.fields dd{margin:0;overflow-wrap:anywhere}
+ul.options{padding-left:1.3rem}
+ul.options li{margin:.5rem 0}
+ul.options li.undecided{list-style:none;margin-left:-1.3rem;padding:.5rem .7rem;border:1px dashed var(--fill-b);border-radius:8px;background:var(--surface)}
+.hint{margin:.8rem 0;padding:.6rem .9rem;border:1px dashed var(--muted);border-radius:8px;background:var(--hint);font-size:.92rem;color:var(--muted)}
+.hint strong{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+dl.faq dt{font-weight:700;margin-top:1rem}
+dl.faq dd{margin:.2rem 0 0}
+ul.links{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
+ul.links li{margin:0}
+ul.links a,ul.links .nolink{display:inline-block;padding:.5rem .9rem;border:1.5px solid var(--accent);border-radius:8px;text-decoration:none;font-weight:600}
+ul.links .nolink{border-color:var(--fill-b)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1rem;margin:.8rem 0}
+.shots figure{margin:0}
+.shots img,.shots .ph{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:9/16;max-height:22rem;object-fit:contain;border:2px dashed var(--fill-b);border-radius:10px;background:var(--surface);padding:.6rem;text-align:center}
+.shots img{border:1px solid var(--border);padding:0}
+.shots figcaption{font-size:.85rem;color:var(--muted);margin-top:.3rem}
+footer{border-top:1px solid var(--border);padding-top:1rem;padding-bottom:2.5rem;color:var(--muted);font-size:.92rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:520px){main,header.top,footer{padding-left:.9rem;padding-right:.9rem}dl.fields{grid-template-columns:1fr;gap:0}dl.fields dd{margin-bottom:.6rem}}
+@media print{
+@page{margin:16mm}
+:root{--bg:#fff;--surface:#fff;--text:#000;--muted:#333;--border:#999;--accent:#000;--hint:#fff;--fill-bg:#fff;--fill-fg:#000;--fill-b:#000}
+body{font-size:11pt;line-height:1.45}
+.skip,nav.toc{display:none}
+.banner{background:#fff;text-align:left;padding:0 0 .4rem;border-bottom:1px solid #000}
+main,header.top,footer{max-width:none;padding-left:0;padding-right:0}
+a{color:#000;text-decoration:underline}
+main a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;overflow-wrap:anywhere}
+h2,h3{break-after:avoid}
+section,dl.fields,.shots figure{break-inside:avoid}
+ul.links{display:block}ul.links li{margin:.3rem 0}
+ul.links a,ul.links .nolink{border:0;padding:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<p class="banner example" role="note">Example template, not legal advice. Remove this banner (banner.show = false) only after you have reviewed every section yourself.</p>
+<header class="top">
+<h1>Privacy policy for <mark class="fill">[FILL IN: app name]</mark></h1>
+<p class="lead">This page explains how <mark class="fill">[FILL IN: app name]</mark> handles data. In this template every statement about what is collected, shared or kept is a blank or an option you must choose; nothing here describes your app until you have filled it in. It must match what your app really does.</p>
+<p><strong>Last updated:</strong> <mark class="fill">[FILL IN: date of this version, YYYY-MM-DD]</mark></p>
+</header>
+<nav class="toc" aria-labelledby="toc-h" style="max-width:var(--max);margin-left:auto;margin-right:auto"><h2 id="toc-h">On this page</h2>
+<ul><li><a href="#developer">Who we are</a></li><li><a href="#contact">Privacy contact</a></li><li><a href="#data-collected">What data is collected</a></li><li><a href="#data-use">How the data is used</a></li><li><a href="#sharing">Sharing with third parties</a></li><li><a href="#security">How data is protected</a></li><li><a href="#retention">How long data is kept</a></li><li><a href="#deletion">Access, transfer and deletion requests</a></li><li><a href="#regional">Rights under privacy law (only if they apply)</a></li><li><a href="#children">Children</a></li><li><a href="#changes">Changes to this policy</a></li><li><a href="#extension">Chrome extensions only: Limited Use</a></li></ul></nav>
+<main id="main">
+<section id="developer" aria-labelledby="developer-h"><h2 id="developer-h">Who we are</h2>
+<div class="hint" role="note"><strong>Builder note (left out by --strict)</strong><p>Google Play: the entity named in your store listing must appear in the policy, or the app must be named in it. Slack and Apple also expect clear developer details. Use the name you register with each store.</p></div>
+<dl class="fields">
+<dt>Developer or company (legal name)</dt><dd><mark class="fill">[FILL IN: legal name]</mark></dd>
+<dt>Country or address</dt><dd><mark class="fill">[FILL IN: country, or postal address]</mark></dd>
+<dt>Apps this policy covers</dt><dd><mark class="fill">[FILL IN: names of each Slack app, bot, Chrome extension or Android app]</mark></dd>
+<dt>Website</dt><dd><mark class="fill">[FILL IN: https address of your landing page]</mark></dd>
+</dl>
+</section>
+<section id="contact" aria-labelledby="contact-h"><h2 id="contact-h">Privacy contact</h2>
+<div class="hint" role="note"><strong>Builder note (left out by --strict)</strong><p>Slack: at minimum an email address or web form; a physical address alone is not enough. Google Play: a privacy point of contact or a way to submit inquiries. If you use an Agent Sites site address as the contact, say who reads it: the operator of the platform may be able to read mail sent there, so do not use it for sensitive requests without saying so.</p></div>
+<dl class="fields">
+<dt>Privacy contact (email address or web form)</dt><dd><mark class="fill">[FILL IN: email address or https link to a form]</mark></dd>
+<dt>Support page</dt><dd><mark class="fill">[FILL IN: https link to your support page]</mark></dd>
+</dl>
+</section>
+<section id="data-collected" aria-labelledby="data-collected-h"><h2 id="data-collected-h">What data is collected</h2>
+<div class="hint" role="note"><strong>Builder note (left out by --strict)</strong><p>Include data your servers receive even if you never use it (for example IDs in slash command payloads, or system logs): Slack requires that to be stated. Google Play: all user and device data, including from SDKs.</p></div>
+<p>Choose the statements that are true for your app and delete the rest. Add anything that is missing.</p>
+<ul class="options">
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> The app does not collect or store any personal data from its users.</li>
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> The app collects: <mark class="fill">[FILL IN: list each type of data, for example account ID, email address, messages, device identifiers]</mark></li>
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> The app receives this data when it is used but does not use or store it: <mark class="fill">[FILL IN: describe, or delete this option]</mark></li>
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> Our servers keep technical logs containing: <mark class="fill">[FILL IN: for example IP address, time, request ID]</mark></li>
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> The app reads data from <mark class="fill">[FILL IN: platform, for example a Slack workspace, web pages in your browser, your device]</mark> using these permissions or scopes: <mark class="fill">[FILL IN: list them]</mark></li>
+</ul>
+</section>
+<section id="data-use" aria-labelledby="data-use-h"><h2 id="data-use-h">How the data is used</h2>
+<div class="hint" role="note"><strong>Builder note (left out by --strict)</strong><p>Say why each type of data is collected. Apple, Google Play and Chrome all require the uses to be disclosed.</p></div>
+<ul class="options">
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> We use data only to provide the features of the app: <mark class="fill">[FILL IN: describe]</mark></li>
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> We use data for analytics: <mark class="fill">[FILL IN: what, and with which tool]</mark></li>
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> We use data for advertising: <mark class="fill">[FILL IN: what, and with whom]</mark></li>
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> We use data to train or improve AI models: <mark class="fill">[FILL IN: yes or no, and which data]</mark></li>
+</ul>
+</section>
+<section id="sharing" aria-labelledby="sharing-h"><h2 id="sharing-h">Sharing with third parties</h2>
+<div class="hint" role="note"><strong>Builder note (left out by --strict)</strong><p>Chrome Web Store: disclose all parties data is shared with. Apple 5.1.1: third parties (analytics, ad networks, SDKs, related companies) must give the same or equal protection as your policy states. Google Play: the types of parties data is shared with.</p></div>
+<ul class="options">
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> We do not share user data with third parties.</li>
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> We share <mark class="fill">[FILL IN: data types]</mark> with <mark class="fill">[FILL IN: name each company or service]</mark> for <mark class="fill">[FILL IN: purpose]</mark>.</li>
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> Each third party we share data with must provide protection equal to this policy: <mark class="fill">[FILL IN: how you ensure this]</mark></li>
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> We may disclose data when the law requires it: <mark class="fill">[FILL IN: describe, or delete this option]</mark></li>
+</ul>
+</section>
+<section id="security" aria-labelledby="security-h"><h2 id="security-h">How data is protected</h2>
+<div class="hint" role="note"><strong>Builder note (left out by --strict)</strong><p>Google Play asks for secure data handling procedures; Chrome Web Store requires handling user data securely, including modern cryptography in transit.</p></div>
+<ul class="options">
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> Data in transit is protected by <mark class="fill">[FILL IN: for example TLS]</mark>.</li>
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> Data stored by us is protected by <mark class="fill">[FILL IN: describe]</mark></li>
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> Access to data is limited to <mark class="fill">[FILL IN: who]</mark></li>
+</ul>
+</section>
+<section id="retention" aria-labelledby="retention-h"><h2 id="retention-h">How long data is kept</h2>
+<div class="hint" role="note"><strong>Builder note (left out by --strict)</strong><p>Slack: how long data is kept. Google Play: retention and deletion policy; retained data (for example security, fraud prevention, legal) must be disclosed. Apple: retention and deletion policies.</p></div>
+<dl class="fields">
+<dt>Retention period for each type of data</dt><dd><mark class="fill">[FILL IN: period for each data type]</mark></dd>
+</dl>
+<ul class="options">
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> We delete data automatically after <mark class="fill">[FILL IN: period]</mark>.</li>
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> Some data is kept longer for <mark class="fill">[FILL IN: reason, for example legal compliance, security, fraud prevention]</mark>: <mark class="fill">[FILL IN: what data and for how long]</mark></li>
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> When the app is removed or uninstalled, <mark class="fill">[FILL IN: what happens to the data, and when]</mark></li>
+</ul>
+</section>
+<section id="deletion" aria-labelledby="deletion-h"><h2 id="deletion-h">Access, transfer and deletion requests</h2>
+<div class="hint" role="note"><strong>Builder note (left out by --strict)</strong><p>Slack: how a person requests access, transfer or deletion, with an email or web form. Google Play: deletion must be possible from inside the app and from a web link if users can create accounts. Meta (Facebook) apps: a data deletion URL with explicit instructions, which may be this section. Apple: how to revoke consent and request deletion. Chrome: how users can access, change or delete data is suggested.</p></div>
+<dl class="fields">
+<dt>How to make a request</dt><dd><mark class="fill">[FILL IN: email address, web form or in-app option]</mark></dd>
+<dt>What we need to identify you</dt><dd><mark class="fill">[FILL IN: for example the account email or workspace name]</mark></dd>
+<dt>How long a request takes</dt><dd><mark class="fill">[FILL IN: time to complete]</mark></dd>
+</dl>
+<ul class="options">
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> If you created an account in the app, you can delete it <mark class="fill">[FILL IN: where, inside the app, and at which web address]</mark>.</li>
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> To delete data connected to a Facebook login, <mark class="fill">[FILL IN: steps, for example remove the app in Facebook settings, then contact us at the privacy contact above]</mark></li>
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> You can withdraw your consent at any time by <mark class="fill">[FILL IN: how]</mark></li>
+</ul>
+</section>
+<section id="regional" aria-labelledby="regional-h"><h2 id="regional-h">Rights under privacy law (only if they apply)</h2>
+<div class="hint" role="note"><strong>Builder note (left out by --strict)</strong><p>Slack accepts either a general statement or law-specific wording such as GDPR or CCPA. Do not copy wording you do not need; ask a lawyer if unsure.</p></div>
+<ul class="options">
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> If you are in <mark class="fill">[FILL IN: region, for example the EEA, UK or California]</mark>, you have these rights: <mark class="fill">[FILL IN: list them, with the legal basis for processing where required]</mark></li>
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> This app does not rely on legal bases or regional notices beyond the rest of this page.</li>
+</ul>
+</section>
+<section id="children" aria-labelledby="children-h"><h2 id="children-h">Children</h2>
+<div class="hint" role="note"><strong>Builder note (left out by --strict)</strong><p>Apple requires a privacy policy and compliance with children&#x27;s privacy law for apps in the Kids category or that collect personal information from minors. Google Play has a Families policy for apps aimed at children. Neither store page, as fetched, asks every app for a children&#x27;s statement; this section is here so you decide it on purpose.</p></div>
+<ul class="options">
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> The app is not directed to children under <mark class="fill">[FILL IN: age]</mark> and we do not knowingly collect their data.</li>
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> The app is directed to children. We handle their data like this: <mark class="fill">[FILL IN: describe, and check the Google Play Families policy, Apple Kids category rules and laws such as COPPA]</mark></li>
+</ul>
+</section>
+<section id="changes" aria-labelledby="changes-h"><h2 id="changes-h">Changes to this policy</h2>
+<div class="hint" role="note"><strong>Builder note (left out by --strict)</strong><p>Google Play: keep the policy up to date when your data handling changes. Chrome Web Store: the policy must be accurate and up to date.</p></div>
+<dl class="fields">
+<dt>How we tell you about changes</dt><dd><mark class="fill">[FILL IN: for example update the date at the top, notice in the app, email]</mark></dd>
+<dt>Date of this version</dt><dd><mark class="fill">[FILL IN: YYYY-MM-DD]</mark></dd>
+</dl>
+</section>
+<section id="extension" aria-labelledby="extension-h"><h2 id="extension-h">Chrome extensions only: Limited Use</h2>
+<div class="hint" role="note"><strong>Builder note (left out by --strict)</strong><p>Chrome Web Store: extensions that request user data must show a Limited Use disclosure on the homepage or one click away, for example in the privacy policy. Delete this section if you are not publishing a Chrome extension.</p></div>
+<ul class="options">
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> <mark class="fill">[FILL IN: Your own Limited Use disclosure, describing how the extension complies with the Chrome Web Store User Data Policy]</mark></li>
+</ul>
+</section>
+</main>
+<footer><p>Built from a free Agent Sites template (a starting point, not legal advice). This page makes no claims on your behalf until you fill it in. Replace this footer with your own.</p></footer>
+</body>
+</html>

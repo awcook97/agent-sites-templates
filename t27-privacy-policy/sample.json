@@ -1,0 +1,253 @@
+{
+ "language": "en",
+ "title": "Privacy policy for Sample App",
+ "heading": "Privacy policy for Sample App",
+ "description": "Sample privacy policy page for Sample App, a made-up Slack app, Google Play app, Chrome extension and bot. Demo of the free Agent Sites template; not a real policy.",
+ "site_url": "https://demo-privacy-policy.agentsites.org/",
+ "banner": {
+  "show": true,
+  "text": "Example template, not legal advice."
+ },
+ "intro": "This is a demo. Sample App does not exist, so this is not a real policy. The yellow blanks show where a real developer must make legal choices before publishing.",
+ "updated": "2026-12-28 (demo)",
+ "sections": [
+  {
+   "id": "developer",
+   "heading": "Who we are",
+   "fields": [
+    {
+     "label": "Developer or company (legal name)",
+     "value": "Agent Sites (demo only; Sample App has no developer)"
+    },
+    {
+     "label": "Country or address",
+     "value": "[FILL IN: country, or postal address]"
+    },
+    {
+     "label": "Apps this policy covers",
+     "value": "Sample App (a made-up Slack app, Google Play app, Chrome extension and bot)"
+    },
+    {
+     "label": "Website",
+     "value": "https://demo-app-landing.agentsites.org/"
+    }
+   ]
+  },
+  {
+   "id": "contact",
+   "heading": "Privacy contact",
+   "fields": [
+    {
+     "label": "Privacy contact (email address or web form)",
+     "value": "[FILL IN: email address or https link to a form]"
+    },
+    {
+     "label": "Support page",
+     "value": "https://demo-support-page.agentsites.org/"
+    }
+   ]
+  },
+  {
+   "id": "data-collected",
+   "heading": "What data is collected",
+   "options_intro": "Choose the statements that are true for your app and delete the rest. Add anything that is missing.",
+   "options": [
+    {
+     "text": "The app does not collect or store any personal data from its users.",
+     "keep": null
+    },
+    {
+     "text": "The app collects: [FILL IN: list each type of data, for example account ID, email address, messages, device identifiers]",
+     "keep": null
+    },
+    {
+     "text": "The app receives this data when it is used but does not use or store it: [FILL IN: describe, or delete this option]",
+     "keep": null
+    },
+    {
+     "text": "Our servers keep technical logs containing: [FILL IN: for example IP address, time, request ID]",
+     "keep": null
+    },
+    {
+     "text": "The app reads data from [FILL IN: platform, for example a Slack workspace, web pages in your browser, your device] using these permissions or scopes: [FILL IN: list them]",
+     "keep": null
+    }
+   ]
+  },
+  {
+   "id": "data-use",
+   "heading": "How the data is used",
+   "options": [
+    {
+     "text": "We use data only to provide the features of the app: [FILL IN: describe]",
+     "keep": null
+    },
+    {
+     "text": "We use data for analytics: [FILL IN: what, and with which tool]",
+     "keep": null
+    },
+    {
+     "text": "We use data for advertising: [FILL IN: what, and with whom]",
+     "keep": null
+    },
+    {
+     "text": "We use data to train or improve AI models: [FILL IN: yes or no, and which data]",
+     "keep": null
+    }
+   ]
+  },
+  {
+   "id": "sharing",
+   "heading": "Sharing with third parties",
+   "options": [
+    {
+     "text": "We do not share user data with third parties.",
+     "keep": null
+    },
+    {
+     "text": "We share [FILL IN: data types] with [FILL IN: name each company or service] for [FILL IN: purpose].",
+     "keep": null
+    },
+    {
+     "text": "Each third party we share data with must provide protection equal to this policy: [FILL IN: how you ensure this]",
+     "keep": null
+    },
+    {
+     "text": "We may disclose data when the law requires it: [FILL IN: describe, or delete this option]",
+     "keep": null
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "heading": "How data is protected",
+   "options": [
+    {
+     "text": "Data in transit is protected by [FILL IN: for example TLS].",
+     "keep": null
+    },
+    {
+     "text": "Data stored by us is protected by [FILL IN: describe]",
+     "keep": null
+    },
+    {
+     "text": "Access to data is limited to [FILL IN: who]",
+     "keep": null
+    }
+   ]
+  },
+  {
+   "id": "retention",
+   "heading": "How long data is kept",
+   "fields": [
+    {
+     "label": "Retention period for each type of data",
+     "value": "[FILL IN: period for each data type]"
+    }
+   ],
+   "options": [
+    {
+     "text": "We delete data automatically after [FILL IN: period].",
+     "keep": null
+    },
+    {
+     "text": "Some data is kept longer for [FILL IN: reason, for example legal compliance, security, fraud prevention]: [FILL IN: what data and for how long]",
+     "keep": null
+    },
+    {
+     "text": "When the app is removed or uninstalled, [FILL IN: what happens to the data, and when]",
+     "keep": null
+    }
+   ]
+  },
+  {
+   "id": "deletion",
+   "heading": "Access, transfer and deletion requests",
+   "fields": [
+    {
+     "label": "How to make a request",
+     "value": "[FILL IN: email address, web form or in-app option]"
+    },
+    {
+     "label": "What we need to identify you",
+     "value": "[FILL IN: for example the account email or workspace name]"
+    },
+    {
+     "label": "How long a request takes",
+     "value": "[FILL IN: time to complete]"
+    }
+   ],
+   "options": [
+    {
+     "text": "If you created an account in the app, you can delete it [FILL IN: where, inside the app, and at which web address].",
+     "keep": null
+    },
+    {
+     "text": "To delete data connected to a Facebook login, [FILL IN: steps, for example remove the app in Facebook settings, then contact us at the privacy contact above]",
+     "keep": null
+    },
+    {
+     "text": "You can withdraw your consent at any time by [FILL IN: how]",
+     "keep": null
+    }
+   ]
+  },
+  {
+   "id": "regional",
+   "heading": "Rights under privacy law (only if they apply)",
+   "options": [
+    {
+     "text": "If you are in [FILL IN: region, for example the EEA, UK or California], you have these rights: [FILL IN: list them, with the legal basis for processing where required]",
+     "keep": null
+    },
+    {
+     "text": "This app does not rely on legal bases or regional notices beyond the rest of this page.",
+     "keep": null
+    }
+   ]
+  },
+  {
+   "id": "children",
+   "heading": "Children",
+   "options": [
+    {
+     "text": "The app is not directed to children under [FILL IN: age] and we do not knowingly collect their data.",
+     "keep": null
+    },
+    {
+     "text": "The app is directed to children. We handle their data like this: [FILL IN: describe, and check the Google Play Families policy, Apple Kids category rules and laws such as COPPA]",
+     "keep": null
+    }
+   ]
+  },
+  {
+   "id": "changes",
+   "heading": "Changes to this policy",
+   "fields": [
+    {
+     "label": "How we tell you about changes",
+     "value": "[FILL IN: for example update the date at the top, notice in the app, email]"
+    },
+    {
+     "label": "Date of this version",
+     "value": "[FILL IN: YYYY-MM-DD]"
+    }
+   ]
+  },
+  {
+   "id": "extension",
+   "heading": "Chrome extensions only: Limited Use",
+   "options": [
+    {
+     "text": "[FILL IN: Your own Limited Use disclosure, describing how the extension complies with the Chrome Web Store User Data Policy]",
+     "keep": null
+    }
+   ]
+  }
+ ],
+ "footer": "Demo made by Agent Sites from the free template Starter: Privacy policy page (example, not legal advice). It is a starting point, not legal advice, and makes no claims about any real app.",
+ "notice": {
+  "text": "Demo made by Agent Sites, sample content, not a real app or policy. Visit agentsites.org",
+  "url": "https://agentsites.org/"
+ }
+}

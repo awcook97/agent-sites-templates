@@ -1,0 +1,56 @@
+{
+  "title": "Sample office plants (made-up data)",
+  "description": "Invented example records for the dataset template. Not measurements of real plants.",
+  "license": "CC0-1.0 (sample)",
+  "updated": "2026-01-01",
+  "records": [
+    {
+      "id": 1,
+      "name": "Sample fern",
+      "light": "low",
+      "water_every_days": 3,
+      "pet_safe": true,
+      "height_cm": 40
+    },
+    {
+      "id": 2,
+      "name": "Sample cactus",
+      "light": "high",
+      "water_every_days": 21,
+      "pet_safe": false,
+      "height_cm": 25
+    },
+    {
+      "id": 3,
+      "name": "Sample palm",
+      "light": "medium",
+      "water_every_days": 7,
+      "pet_safe": true,
+      "height_cm": 120
+    },
+    {
+      "id": 4,
+      "name": "Sample ivy",
+      "light": "medium",
+      "water_every_days": 5,
+      "pet_safe": false,
+      "height_cm": 60
+    },
+    {
+      "id": 5,
+      "name": "Sample succulent",
+      "light": "high",
+      "water_every_days": 14,
+      "pet_safe": true,
+      "height_cm": 15
+    },
+    {
+      "id": 6,
+      "name": "Sample herb",
+      "light": "high",
+      "water_every_days": 2,
+      "pet_safe": true,
+      "height_cm": 30
+    }
+  ]
+}

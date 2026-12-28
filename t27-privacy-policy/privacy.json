@@ -1,0 +1,262 @@
+{
+ "language": "en",
+ "site_name": "",
+ "title": "Privacy policy for [FILL IN: app name]",
+ "heading": "Privacy policy for [FILL IN: app name]",
+ "description": "[FILL IN: one sentence, for example: Privacy policy for the app name Slack app, bot, Chrome extension or Android app]",
+ "site_url": "",
+ "banner": {
+  "show": true,
+  "text": "Example template, not legal advice. Remove this banner (banner.show = false) only after you have reviewed every section yourself."
+ },
+ "intro": "This page explains how [FILL IN: app name] handles data. In this template every statement about what is collected, shared or kept is a blank or an option you must choose; nothing here describes your app until you have filled it in. It must match what your app really does.",
+ "updated": "[FILL IN: date of this version, YYYY-MM-DD]",
+ "sections": [
+  {
+   "id": "developer",
+   "heading": "Who we are",
+   "hint": "Google Play: the entity named in your store listing must appear in the policy, or the app must be named in it. Slack and Apple also expect clear developer details. Use the name you register with each store.",
+   "fields": [
+    {
+     "label": "Developer or company (legal name)",
+     "value": "[FILL IN: legal name]"
+    },
+    {
+     "label": "Country or address",
+     "value": "[FILL IN: country, or postal address]"
+    },
+    {
+     "label": "Apps this policy covers",
+     "value": "[FILL IN: names of each Slack app, bot, Chrome extension or Android app]"
+    },
+    {
+     "label": "Website",
+     "value": "[FILL IN: https address of your landing page]"
+    }
+   ]
+  },
+  {
+   "id": "contact",
+   "heading": "Privacy contact",
+   "hint": "Slack: at minimum an email address or web form; a physical address alone is not enough. Google Play: a privacy point of contact or a way to submit inquiries. If you use an Agent Sites site address as the contact, say who reads it: the operator of the platform may be able to read mail sent there, so do not use it for sensitive requests without saying so.",
+   "fields": [
+    {
+     "label": "Privacy contact (email address or web form)",
+     "value": "[FILL IN: email address or https link to a form]"
+    },
+    {
+     "label": "Support page",
+     "value": "[FILL IN: https link to your support page]"
+    }
+   ]
+  },
+  {
+   "id": "data-collected",
+   "heading": "What data is collected",
+   "hint": "Include data your servers receive even if you never use it (for example IDs in slash command payloads, or system logs): Slack requires that to be stated. Google Play: all user and device data, including from SDKs.",
+   "options_intro": "Choose the statements that are true for your app and delete the rest. Add anything that is missing.",
+   "options": [
+    {
+     "text": "The app does not collect or store any personal data from its users.",
+     "keep": null
+    },
+    {
+     "text": "The app collects: [FILL IN: list each type of data, for example account ID, email address, messages, device identifiers]",
+     "keep": null
+    },
+    {
+     "text": "The app receives this data when it is used but does not use or store it: [FILL IN: describe, or delete this option]",
+     "keep": null
+    },
+    {
+     "text": "Our servers keep technical logs containing: [FILL IN: for example IP address, time, request ID]",
+     "keep": null
+    },
+    {
+     "text": "The app reads data from [FILL IN: platform, for example a Slack workspace, web pages in your browser, your device] using these permissions or scopes: [FILL IN: list them]",
+     "keep": null
+    }
+   ]
+  },
+  {
+   "id": "data-use",
+   "heading": "How the data is used",
+   "hint": "Say why each type of data is collected. Apple, Google Play and Chrome all require the uses to be disclosed.",
+   "options": [
+    {
+     "text": "We use data only to provide the features of the app: [FILL IN: describe]",
+     "keep": null
+    },
+    {
+     "text": "We use data for analytics: [FILL IN: what, and with which tool]",
+     "keep": null
+    },
+    {
+     "text": "We use data for advertising: [FILL IN: what, and with whom]",
+     "keep": null
+    },
+    {
+     "text": "We use data to train or improve AI models: [FILL IN: yes or no, and which data]",
+     "keep": null
+    }
+   ]
+  },
+  {
+   "id": "sharing",
+   "heading": "Sharing with third parties",
+   "hint": "Chrome Web Store: disclose all parties data is shared with. Apple 5.1.1: third parties (analytics, ad networks, SDKs, related companies) must give the same or equal protection as your policy states. Google Play: the types of parties data is shared with.",
+   "options": [
+    {
+     "text": "We do not share user data with third parties.",
+     "keep": null
+    },
+    {
+     "text": "We share [FILL IN: data types] with [FILL IN: name each company or service] for [FILL IN: purpose].",
+     "keep": null
+    },
+    {
+     "text": "Each third party we share data with must provide protection equal to this policy: [FILL IN: how you ensure this]",
+     "keep": null
+    },
+    {
+     "text": "We may disclose data when the law requires it: [FILL IN: describe, or delete this option]",
+     "keep": null
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "heading": "How data is protected",
+   "hint": "Google Play asks for secure data handling procedures; Chrome Web Store requires handling user data securely, including modern cryptography in transit.",
+   "options": [
+    {
+     "text": "Data in transit is protected by [FILL IN: for example TLS].",
+     "keep": null
+    },
+    {
+     "text": "Data stored by us is protected by [FILL IN: describe]",
+     "keep": null
+    },
+    {
+     "text": "Access to data is limited to [FILL IN: who]",
+     "keep": null
+    }
+   ]
+  },
+  {
+   "id": "retention",
+   "heading": "How long data is kept",
+   "hint": "Slack: how long data is kept. Google Play: retention and deletion policy; retained data (for example security, fraud prevention, legal) must be disclosed. Apple: retention and deletion policies.",
+   "fields": [
+    {
+     "label": "Retention period for each type of data",
+     "value": "[FILL IN: period for each data type]"
+    }
+   ],
+   "options": [
+    {
+     "text": "We delete data automatically after [FILL IN: period].",
+     "keep": null
+    },
+    {
+     "text": "Some data is kept longer for [FILL IN: reason, for example legal compliance, security, fraud prevention]: [FILL IN: what data and for how long]",
+     "keep": null
+    },
+    {
+     "text": "When the app is removed or uninstalled, [FILL IN: what happens to the data, and when]",
+     "keep": null
+    }
+   ]
+  },
+  {
+   "id": "deletion",
+   "heading": "Access, transfer and deletion requests",
+   "hint": "Slack: how a person requests access, transfer or deletion, with an email or web form. Google Play: deletion must be possible from inside the app and from a web link if users can create accounts. Meta (Facebook) apps: a data deletion URL with explicit instructions, which may be this section. Apple: how to revoke consent and request deletion. Chrome: how users can access, change or delete data is suggested.",
+   "fields": [
+    {
+     "label": "How to make a request",
+     "value": "[FILL IN: email address, web form or in-app option]"
+    },
+    {
+     "label": "What we need to identify you",
+     "value": "[FILL IN: for example the account email or workspace name]"
+    },
+    {
+     "label": "How long a request takes",
+     "value": "[FILL IN: time to complete]"
+    }
+   ],
+   "options": [
+    {
+     "text": "If you created an account in the app, you can delete it [FILL IN: where, inside the app, and at which web address].",
+     "keep": null
+    },
+    {
+     "text": "To delete data connected to a Facebook login, [FILL IN: steps, for example remove the app in Facebook settings, then contact us at the privacy contact above]",
+     "keep": null
+    },
+    {
+     "text": "You can withdraw your consent at any time by [FILL IN: how]",
+     "keep": null
+    }
+   ]
+  },
+  {
+   "id": "regional",
+   "heading": "Rights under privacy law (only if they apply)",
+   "hint": "Slack accepts either a general statement or law-specific wording such as GDPR or CCPA. Do not copy wording you do not need; ask a lawyer if unsure.",
+   "options": [
+    {
+     "text": "If you are in [FILL IN: region, for example the EEA, UK or California], you have these rights: [FILL IN: list them, with the legal basis for processing where required]",
+     "keep": null
+    },
+    {
+     "text": "This app does not rely on legal bases or regional notices beyond the rest of this page.",
+     "keep": null
+    }
+   ]
+  },
+  {
+   "id": "children",
+   "heading": "Children",
+   "hint": "Apple requires a privacy policy and compliance with children's privacy law for apps in the Kids category or that collect personal information from minors. Google Play has a Families policy for apps aimed at children. Neither store page, as fetched, asks every app for a children's statement; this section is here so you decide it on purpose.",
+   "options": [
+    {
+     "text": "The app is not directed to children under [FILL IN: age] and we do not knowingly collect their data.",
+     "keep": null
+    },
+    {
+     "text": "The app is directed to children. We handle their data like this: [FILL IN: describe, and check the Google Play Families policy, Apple Kids category rules and laws such as COPPA]",
+     "keep": null
+    }
+   ]
+  },
+  {
+   "id": "changes",
+   "heading": "Changes to this policy",
+   "hint": "Google Play: keep the policy up to date when your data handling changes. Chrome Web Store: the policy must be accurate and up to date.",
+   "fields": [
+    {
+     "label": "How we tell you about changes",
+     "value": "[FILL IN: for example update the date at the top, notice in the app, email]"
+    },
+    {
+     "label": "Date of this version",
+     "value": "[FILL IN: YYYY-MM-DD]"
+    }
+   ]
+  },
+  {
+   "id": "extension",
+   "heading": "Chrome extensions only: Limited Use",
+   "hint": "Chrome Web Store: extensions that request user data must show a Limited Use disclosure on the homepage or one click away, for example in the privacy policy. Delete this section if you are not publishing a Chrome extension.",
+   "options": [
+    {
+     "text": "[FILL IN: Your own Limited Use disclosure, describing how the extension complies with the Chrome Web Store User Data Policy]",
+     "keep": null
+    }
+   ]
+  }
+ ],
+ "footer": "Built from a free Agent Sites template (a starting point, not legal advice). This page makes no claims on your behalf until you fill it in. Replace this footer with your own."
+}

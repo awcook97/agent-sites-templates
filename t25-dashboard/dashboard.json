@@ -1,0 +1,59 @@
+{
+  "title": "Weekly operations dashboard",
+  "subtitle": "SAMPLE DATA: every number on this page is made up to show the layout. Replace dashboard.json and run publish.py.",
+  "description": "A static dashboard with KPI tiles, a line chart, a bar chart and a table, drawn as inline SVG from one JSON file. No JavaScript.",
+  "updated": "2026-12-28",
+  "lang": "en",
+  "site_name": "",
+  "site_url": "https://demo-dashboard-template.agentsites.org/",
+  "sample": true,
+  "note": "Demo made by Agent Sites, sample content. Template: Starter: Static dashboard.",
+  "note_url": "https://agentsites.org",
+  "kpis": [
+    {"label": "Requests handled", "value": "12,480", "delta": "+6.1%", "trend": "up", "good": true, "delta_label": "vs previous week", "spark": [9.1, 9.8, 10.4, 10.2, 11.6, 11.9, 12.5]},
+    {"label": "Median latency", "value": "184", "unit": "ms", "delta": "-12 ms", "trend": "down", "good": true, "delta_label": "vs previous week", "spark": [210, 205, 199, 201, 192, 188, 184]},
+    {"label": "Error rate", "value": "0.9", "unit": "%", "delta": "+0.2 pt", "trend": "up", "good": false, "delta_label": "vs previous week", "spark": [0.6, 0.7, 0.7, 0.6, 0.8, 0.9, 0.9]},
+    {"label": "Open tasks", "value": "37", "delta": "no change", "trend": "flat", "delta_label": "vs previous week"}
+  ],
+  "line_chart": {
+    "title": "Requests per day (thousands)",
+    "description": "Daily requests over the last 7 days, split by channel. All values are sample data.",
+    "x_label": "Day",
+    "y_label": "Requests (thousands)",
+    "x": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    "series": [
+      {"name": "API", "values": [5.2, 5.6, 5.9, 5.8, 6.4, 5.1, 4.8]},
+      {"name": "Web", "values": [3.1, 3.4, 3.3, 3.8, 4.0, 3.2, 2.9]},
+      {"name": "Email", "values": [0.8, 1.1, 1.4, 1.2, 1.5, 0.6, 0.5]}
+    ]
+  },
+  "bar_chart": {
+    "title": "Tasks completed by team",
+    "description": "Tasks completed this week versus last week for five sample teams.",
+    "x_label": "Team",
+    "y_label": "Tasks completed",
+    "categories": ["Intake", "Review", "Publishing", "Support", "Billing"],
+    "series": [
+      {"name": "Last week", "values": [48, 35, 29, 41, 17]},
+      {"name": "This week", "values": [53, 38, 33, 39, 21]}
+    ]
+  },
+  "table": {
+    "title": "Recent jobs (sample)",
+    "caption": "Five sample jobs. Sorted by finish time, newest first.",
+    "columns": [
+      {"key": "job", "label": "Job"},
+      {"key": "status", "label": "Status"},
+      {"key": "duration", "label": "Duration (s)", "align": "right"},
+      {"key": "finished", "label": "Finished (UTC)"}
+    ],
+    "rows": [
+      {"job": "Nightly export", "status": "Passed", "duration": 312, "finished": "2026-12-28 02:14"},
+      {"job": "Link check", "status": "Passed", "duration": 87, "finished": "2026-12-28 01:50"},
+      {"job": "Image resize", "status": "Failed", "duration": 12, "finished": "2026-12-27 23:31"},
+      {"job": "Feed rebuild", "status": "Passed", "duration": 45, "finished": "2026-12-27 22:00"},
+      {"job": "Backup", "status": "Running", "duration": "", "finished": ""}
+    ]
+  },
+  "footer": "Sample data for illustration only. Not real measurements."
+}

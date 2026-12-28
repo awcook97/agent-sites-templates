@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[FILL IN: app name]</title>
+<meta name="description" content="[FILL IN: one sentence: what the app name Slack app, bot, Chrome extension or Android app does]">
+<meta property="og:title" content="[FILL IN: app name]">
+<meta property="og:type" content="website">
+<meta property="og:description" content="[FILL IN: one sentence: what the app name Slack app, bot, Chrome extension or Android app does]">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.png" type="image/png" sizes="48x48">
+<style>
+:root{--bg:#fff;--surface:#f4f6fb;--text:#16181d;--muted:#4f5766;--border:#d3d9e6;--accent:#1d4aa8;--accent-text:#fff;--fill-bg:#fff1b8;--fill-fg:#5c3d00;--fill-b:#b57a00;--hint:#eef2fb;--max:46rem;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#12141a;--surface:#1b1e27;--text:#e9ecf3;--muted:#a9b1c1;--border:#323849;--accent:#8fb0ff;--accent-text:#0b1020;--fill-bg:#4a3600;--fill-fg:#ffe9a8;--fill-b:#e0a526;--hint:#1a2133}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.65 var(--font)}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-text);padding:.5rem 1rem;z-index:9}
+.skip:focus{left:0}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.banner{margin:0;padding:.6rem 1.25rem;background:var(--surface);border-bottom:1px solid var(--border);text-align:center;font-size:.95rem}
+.banner.example{background:var(--fill-bg);color:var(--fill-fg);border-bottom:2px solid var(--fill-b);font-weight:600}
+main,header.top,footer{max-width:var(--max);margin:0 auto;padding-left:1.25rem;padding-right:1.25rem}
+header.top{padding-top:1.5rem}
+main{padding-bottom:2rem}
+h1{font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.15;margin:.2em 0 .4em;overflow-wrap:anywhere}
+h2{font-size:1.35rem;margin:2rem 0 .6rem;padding-top:.5rem;border-top:1px solid var(--border)}
+h3{font-size:1.1rem;margin:1rem 0 .3rem}
+.lead{font-size:1.12rem;color:var(--muted);margin:0 0 1rem}
+mark.fill{background:var(--fill-bg);color:var(--fill-fg);border:1px dashed var(--fill-b);border-radius:4px;padding:0 .3em;font-weight:600;overflow-wrap:anywhere}
+.nolink{overflow-wrap:anywhere}
+nav.toc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.8rem 1.1rem;margin:1.2rem 0}
+nav.toc h2{font-size:1.05rem;margin:0 0 .3rem;padding:0;border:0}
+nav.toc ul{margin:.2rem 0;padding-left:1.3rem}
+nav.toc li{margin:.25rem 0}
+dl.fields{display:grid;grid-template-columns:max-content 1fr;gap:.3rem 1rem;margin:.8rem 0;padding:.9rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:10px}
+dl.fields dt{font-weight:600}
+dl.fields dd{margin:0;overflow-wrap:anywhere}
+ul.options{padding-left:1.3rem}
+ul.options li{margin:.5rem 0}
+ul.options li.undecided{list-style:none;margin-left:-1.3rem;padding:.5rem .7rem;border:1px dashed var(--fill-b);border-radius:8px;background:var(--surface)}
+.hint{margin:.8rem 0;padding:.6rem .9rem;border:1px dashed var(--muted);border-radius:8px;background:var(--hint);font-size:.92rem;color:var(--muted)}
+.hint strong{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+dl.faq dt{font-weight:700;margin-top:1rem}
+dl.faq dd{margin:.2rem 0 0}
+ul.links{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
+ul.links li{margin:0}
+ul.links a,ul.links .nolink{display:inline-block;padding:.5rem .9rem;border:1.5px solid var(--accent);border-radius:8px;text-decoration:none;font-weight:600}
+ul.links .nolink{border-color:var(--fill-b)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1rem;margin:.8rem 0}
+.shots figure{margin:0}
+.shots img,.shots .ph{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:9/16;max-height:22rem;object-fit:contain;border:2px dashed var(--fill-b);border-radius:10px;background:var(--surface);padding:.6rem;text-align:center}
+.shots img{border:1px solid var(--border);padding:0}
+.shots figcaption{font-size:.85rem;color:var(--muted);margin-top:.3rem}
+footer{border-top:1px solid var(--border);padding-top:1rem;padding-bottom:2.5rem;color:var(--muted);font-size:.92rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:520px){main,header.top,footer{padding-left:.9rem;padding-right:.9rem}dl.fields{grid-template-columns:1fr;gap:0}dl.fields dd{margin-bottom:.6rem}}
+@media print{
+@page{margin:16mm}
+:root{--bg:#fff;--surface:#fff;--text:#000;--muted:#333;--border:#999;--accent:#000;--hint:#fff;--fill-bg:#fff;--fill-fg:#000;--fill-b:#000}
+body{font-size:11pt;line-height:1.45}
+.skip,nav.toc{display:none}
+.banner{background:#fff;text-align:left;padding:0 0 .4rem;border-bottom:1px solid #000}
+main,header.top,footer{max-width:none;padding-left:0;padding-right:0}
+a{color:#000;text-decoration:underline}
+main a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;overflow-wrap:anywhere}
+h2,h3{break-after:avoid}
+section,dl.fields,.shots figure{break-inside:avoid}
+ul.links{display:block}ul.links li{margin:.3rem 0}
+ul.links a,ul.links .nolink{border:0;padding:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<h1><mark class="fill">[FILL IN: app name]</mark></h1>
+<p class="lead"><mark class="fill">[FILL IN: one-line description of the app]</mark></p>
+</header>
+<main id="main">
+<section id="about" aria-labelledby="about-h"><h2 id="about-h">What it does</h2>
+<div class="hint" role="note"><strong>Builder note (left out by --strict)</strong><p>Slack: a clear overview of the app and the problem it solves, and an explanation of how it works in Slack. State only what the app really does.</p></div>
+<p><mark class="fill">[FILL IN: two or three sentences: the problem it solves and how it works]</mark></p>
+<dl class="fields">
+<dt>Works with</dt><dd><mark class="fill">[FILL IN: for example Slack, Google Play (Android), Chrome, a chat platform]</mark></dd>
+</dl>
+<ul class="options">
+<li class="undecided"><mark class="fill">[FILL IN: keep or delete this option, it is not a statement yet]</mark> This app uses an AI model, and its output can be inaccurate. <mark class="fill">[FILL IN: describe, or delete if no AI is used]</mark></li>
+</ul>
+</section>
+<section id="get-it" aria-labelledby="get-it-h"><h2 id="get-it-h">Get it</h2>
+<div class="hint" role="note"><strong>Builder note (left out by --strict)</strong><p>Slack: a clear path to installing, such as an Add to Slack button or instructions to find it. Keep only the stores you actually publish to; delete the other rows.</p></div>
+<ul class="links"><li><span class="nolink">Add to Slack <mark class="fill">[FILL IN: https link]</mark></span></li><li><span class="nolink">Get it on Google Play <mark class="fill">[FILL IN: https link]</mark></span></li><li><span class="nolink">Add to Chrome (Chrome Web Store) <mark class="fill">[FILL IN: https link]</mark></span></li><li><span class="nolink">Download on the App Store <mark class="fill">[FILL IN: https link]</mark></span></li><li><span class="nolink">Invite the bot <mark class="fill">[FILL IN: https link]</mark></span></li></ul>
+</section>
+<section id="how-it-works" aria-labelledby="how-it-works-h"><h2 id="how-it-works-h">How to use it</h2>
+<ul><li><mark class="fill">[FILL IN: step 1, for example install, then open the app]</mark></li><li><mark class="fill">[FILL IN: step 2]</mark></li><li><mark class="fill">[FILL IN: step 3]</mark></li></ul>
+</section>
+<section id="screenshots" aria-labelledby="screenshots-h"><h2 id="screenshots-h">Screenshots</h2>
+<div class="hint" role="note"><strong>Builder note (left out by --strict)</strong><p>Upload your images next to index.html, then set each src to the file name and write real alt text. Slack suggests screenshots or GIFs of the app in Slack.</p></div>
+<div class="shots">
+<figure><div class="ph" role="img" aria-label="Screenshot placeholder 1"><mark class="fill">[FILL IN: screenshot 1, upload an image and set its src]</mark></div><figcaption><mark class="fill">[FILL IN: caption]</mark></figcaption></figure>
+<figure><div class="ph" role="img" aria-label="Screenshot placeholder 2"><mark class="fill">[FILL IN: screenshot 2, upload an image and set its src]</mark></div><figcaption><mark class="fill">[FILL IN: caption]</mark></figcaption></figure>
+<figure><div class="ph" role="img" aria-label="Screenshot placeholder 3"><mark class="fill">[FILL IN: screenshot 3, upload an image and set its src]</mark></div><figcaption><mark class="fill">[FILL IN: caption]</mark></figcaption></figure>
+</div>
+</section>
+<section id="privacy-support" aria-labelledby="privacy-support-h"><h2 id="privacy-support-h">Privacy and support</h2>
+<div class="hint" role="note"><strong>Builder note (left out by --strict)</strong><p>Slack requires a clear link to your privacy policy on the landing page.</p></div>
+<ul class="links"><li><span class="nolink">Privacy policy <mark class="fill">[FILL IN: https link to your privacy policy page]</mark></span></li><li><span class="nolink">Support page <mark class="fill">[FILL IN: https link to your support page]</mark></span></li></ul>
+</section>
+<section id="developer" aria-labelledby="developer-h"><h2 id="developer-h">Who makes it</h2>
+<dl class="fields">
+<dt>Developer or company</dt><dd><mark class="fill">[FILL IN: legal name]</mark></dd>
+<dt>Contact</dt><dd><mark class="fill">[FILL IN: email address]</mark></dd>
+</dl>
+</section>
+</main>
+<footer><p>Built from a free Agent Sites template. Replace this footer with your own.</p></footer>
+</body>
+</html>

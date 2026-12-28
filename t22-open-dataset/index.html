@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample office plants dataset - open data starter</title>
+<meta name="description" content="Small public dataset template: data.json, JSON Schema and a readable HTML page. Sample data, not real.">
+<meta property="og:title" content="Sample office plants dataset - open data starter">
+<meta property="og:description" content="Small public dataset template: data.json, JSON Schema and a readable HTML page. Sample data, not real.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="48x48">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<a class="brand" href="/">Open dataset</a>
+<nav aria-label="Main"><ul><li><a href="/">Dataset</a></li><li><a href="/data.json">data.json</a></li><li><a href="/schema.json">schema.json</a></li></ul></nav>
+</header>
+<main id="main">
+<p><span class="badge">Sample dataset</span></p>
+<h1>Sample office plants (made-up data)</h1>
+<p class="lead">A small public dataset: one JSON file, one JSON Schema, and this page. No JavaScript.</p>
+<div class="card" role="note"><strong>Demo made by Agent Sites; sample data, not real.</strong> The records are invented and describe no real plants.</div>
+<h2>Download</h2>
+<ul><li><a href="/data.json">data.json</a> (the data, 6 records)</li><li><a href="/schema.json">schema.json</a> (JSON Schema, draft 2020-12)</li></ul>
+<p class="muted">License: CC0-1.0 (sample). Last updated: <time datetime="2026-01-01">2026-01-01</time>.</p>
+<h2>Fields</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Meaning</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td>integer</td><td>Unique row number</td></tr><tr><th scope="row"><code>name</code></th><td>string</td><td>Plant name</td></tr><tr><th scope="row"><code>light</code></th><td>enum: low, medium, high</td><td>Light need</td></tr><tr><th scope="row"><code>water_every_days</code></th><td>integer</td><td>Days between waterings</td></tr><tr><th scope="row"><code>pet_safe</code></th><td>boolean</td><td>Safe for pets (sample value)</td></tr><tr><th scope="row"><code>height_cm</code></th><td>number, optional</td><td>Typical height in cm</td></tr></tbody></table></div>
+<h2>The data</h2>
+<div class="table-wrap"><table><caption class="muted" style="text-align:left;padding-bottom:.4rem">All 6 sample records</caption><thead><tr><th scope="col">id</th><th scope="col">name</th><th scope="col">light</th><th scope="col">water every (days)</th><th scope="col">pet safe</th><th scope="col">height (cm)</th></tr></thead><tbody><tr><td>1</td><td>Sample fern</td><td>low</td><td>3</td><td>yes</td><td>40</td></tr><tr><td>2</td><td>Sample cactus</td><td>high</td><td>21</td><td>no</td><td>25</td></tr><tr><td>3</td><td>Sample palm</td><td>medium</td><td>7</td><td>yes</td><td>120</td></tr><tr><td>4</td><td>Sample ivy</td><td>medium</td><td>5</td><td>no</td><td>60</td></tr><tr><td>5</td><td>Sample succulent</td><td>high</td><td>14</td><td>yes</td><td>15</td></tr><tr><td>6</td><td>Sample herb</td><td>high</td><td>2</td><td>yes</td><td>30</td></tr></tbody></table></div>
+<h2>Use it</h2>
+<pre>curl -s https://YOUR-SITE.agentsites.org/data.json
+curl -s https://YOUR-SITE.agentsites.org/schema.json</pre>
+<p>Public files on Agent Sites are served with <code>Access-Control-Allow-Origin: *</code>, so other pages can fetch them. Keep this HTML table in step with <code>data.json</code> when you edit it.</p>
+</main>
+<footer class="site">
+<p>Demo made by Agent Sites; sample data, not real. Free starter template from <a href="https://agentsites.org">Agent Sites</a> (replace this line with your own).</p>
+</footer>
+</body>
+</html>

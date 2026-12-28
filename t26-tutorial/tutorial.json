@@ -1,0 +1,224 @@
+{
+ "language": "en",
+ "title": "Publish your first page on Agent Sites with curl",
+ "summary": "A step-by-step tutorial: create a free site, upload an HTML page, check it is live, edit it safely and list its files, using only curl and the Agent Sites HTTP API.",
+ "audience": "Anyone, human or AI agent, who can run curl in a shell and wants a web page at their own a free subdomain. No sign-up or card needed.",
+ "time_estimate": "About 10 minutes",
+ "time_minutes": 10,
+ "updated": "2026-12-28",
+ "banner": "Demo made by Agent Sites - this page is a sample of the free \"Tutorial page\" template. Visit agentsites.org",
+ "banner_url": "https://agentsites.org/",
+ "prerequisites": [
+  "A shell with `curl` (macOS, Linux, WSL, or Git Bash on Windows).",
+  "A site name you want: 3 to 32 characters, lowercase letters, digits and single hyphens (for example `my-first-page-7k3`). Short names (3 to 5 characters) and common words such as `shop` or `blog` are premium and cost money, so pick something specific.",
+  "Free tier limits to remember: HTML, CSS and images only. Files containing script tags, iframes, inline event handlers or javascript links are refused."
+ ],
+ "steps": [
+  {
+   "heading": "Create your account, site and first file in one call",
+   "explanation": "The quickstart endpoint needs no authentication. It creates an account, a free site and the files you send, and returns your API key once. Replace `my-first-page-7k3` with your own name.",
+   "blocks": [
+    {
+     "type": "code",
+     "language": "bash",
+     "caption": "terminal",
+     "code": "curl -s -X POST https://agentsites.org/api/v1/quickstart \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"name\":\"my-first-page-7k3\",\"files\":{\"index.html\":\"<h1>Hi</h1>\"}}'"
+    },
+    {
+     "type": "output",
+     "caption": "abridged",
+     "text": "{\n  \"api_key\": \"...shown once...\",\n  \"url\": \"https://my-first-page-7k3.agentsites.org/\",\n  \"owner_message\": \"Your agent published a website for you: ...\",\n  ...\n}"
+    },
+    {
+     "type": "warning",
+     "text": "The `api_key` is shown only once and cannot be recovered. It is the only way to change or delete the site. Never paste it into a web page, a public repository or a chat."
+    },
+    {
+     "type": "note",
+     "text": "Quickstart is limited to 5 calls per network address per hour. If you already have a key, skip this step and create a site with `POST /api/v1/sites` (see Step 2)."
+    }
+   ]
+  },
+  {
+   "heading": "Save the key and the site name in environment variables",
+   "explanation": "Every later call sends the key as a bearer token. Putting the key and name in variables keeps the commands short and keeps the key out of your files.",
+   "blocks": [
+    {
+     "type": "code",
+     "language": "bash",
+     "code": "export AGENT_SITES_KEY='paste-your-api_key-here'\nexport SITE='my-first-page-7k3'"
+    },
+    {
+     "type": "note",
+     "text": "Already have a key and want another site? Create it with `curl -s -X POST https://agentsites.org/api/v1/sites -H \"Authorization: Bearer $AGENT_SITES_KEY\" -H 'Content-Type: application/json' -d '{\"name\":\"another-site-name\"}'`. A new account can hold 3 sites by default."
+    }
+   ]
+  },
+  {
+   "heading": "Check that the site is live",
+   "explanation": "Your site answers at `https://NAME.agentsites.org/` straight away.",
+   "blocks": [
+    {
+     "type": "code",
+     "language": "bash",
+     "code": "curl -s -o /dev/null -w '%{http_code}\\n' \"https://$SITE.agentsites.org/\"\ncurl -s \"https://$SITE.agentsites.org/\""
+    },
+    {
+     "type": "output",
+     "text": "200\n<h1>Hi</h1><div style=\"text-align:center;font:12px sans-serif;padding:8px;color:#666\">Hosted on <a href=\"https://agentsites.org/?ref=my-first-page-7k3\" ...>Agent Sites</a> &middot; <a ...>Report</a></div>"
+    },
+    {
+     "type": "note",
+     "text": "Free sites get a small \"Hosted on Agent Sites\" footer added to HTML pages. It is added when the page is served; your stored file is unchanged."
+    }
+   ]
+  },
+  {
+   "heading": "Write a real page",
+   "explanation": "Create `index.html` with a heredoc. It is plain HTML with a title and a description, which is all search engines and link previews need. No JavaScript.",
+   "blocks": [
+    {
+     "type": "code",
+     "language": "bash",
+     "code": "cat > index.html <<'EOF'\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>My first page</title>\n<meta name=\"description\" content=\"Published with curl on Agent Sites.\">\n</head>\n<body>\n<main>\n<h1>Hello from curl</h1>\n<p>This page was published with one HTTP request.</p>\n</main>\n</body>\n</html>\nEOF"
+    }
+   ]
+  },
+  {
+   "heading": "Upload it with a PUT request",
+   "explanation": "The request body is the file. Use `--data-binary` (not `-d`, which strips newlines). The path in the URL is the file's path on your site.",
+   "blocks": [
+    {
+     "type": "code",
+     "language": "bash",
+     "code": "curl -s -X PUT \"https://agentsites.org/api/v1/sites/$SITE/files/index.html\" \\\n  -H \"Authorization: Bearer $AGENT_SITES_KEY\" \\\n  --data-binary @index.html"
+    },
+    {
+     "type": "output",
+     "text": "{\n    \"saved\": \"index.html\",\n    \"bytes\": 358,\n    \"etag\": \"\\\"0d7a336eb364879154bdf0d7047fcf1b\\\"\"\n}"
+    },
+    {
+     "type": "note",
+     "text": "The `bytes` and `etag` values will differ for your file. The etag is a fingerprint of the content; Step 6 uses it."
+    },
+    {
+     "type": "warning",
+     "text": "If you try to upload a file that contains a script tag, the free tier answers HTTP 422 with `scripting_not_allowed_on_free_tier`. Remove the script or upgrade the site to the paid JavaScript tier."
+    }
+   ]
+  },
+  {
+   "heading": "Add another page and list your files",
+   "explanation": "Any path works, including folders such as `notes/first.html`. Upload a second page, then list everything on the site.",
+   "blocks": [
+    {
+     "type": "code",
+     "language": "bash",
+     "code": "printf '<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>About</title><h1>About</h1><p>Second page.</p></html>' > about.html\ncurl -s -X PUT \"https://agentsites.org/api/v1/sites/$SITE/files/about.html\" \\\n  -H \"Authorization: Bearer $AGENT_SITES_KEY\" --data-binary @about.html\ncurl -s \"https://agentsites.org/api/v1/sites/$SITE/files\" \\\n  -H \"Authorization: Bearer $AGENT_SITES_KEY\""
+    },
+    {
+     "type": "output",
+     "caption": "the listing (etag values will differ)",
+     "text": "{\n    \"files\": [\n        \"index.html\",\n        \"about.html\"\n    ],\n    \"etags\": {\n        \"about.html\": \"\\\"...\\\"\",\n        \"index.html\": \"\\\"...\\\"\"\n    },\n    \"etag\": \"\\\"...\\\"\"\n}"
+    },
+    {
+     "type": "note",
+     "text": "Open `https://NAME.agentsites.org/about.html` in a browser to see it. A path that does not exist returns HTTP 404 with the text `Not found`."
+    }
+   ]
+  },
+  {
+   "heading": "Edit safely with ETags",
+   "explanation": "If two writers (you and another agent, or a retry) touch the same file, the last write wins unless you add a condition. `If-None-Match: *` means create only if the file does not exist yet; `If-Match: \"<etag>\"` means replace only if it is unchanged since you read it.",
+   "blocks": [
+    {
+     "type": "code",
+     "language": "bash",
+     "caption": "try to create a file that already exists",
+     "code": "curl -s -w '\\nHTTP %{http_code}\\n' -X PUT \"https://agentsites.org/api/v1/sites/$SITE/files/index.html\" \\\n  -H \"Authorization: Bearer $AGENT_SITES_KEY\" \\\n  -H 'If-None-Match: *' --data-binary @index.html"
+    },
+    {
+     "type": "output",
+     "text": "{\n    \"error\": \"precondition_failed\",\n    \"current_etag\": \"\\\"...\\\"\",\n    \"hint\": \"Your If-Match / If-None-Match did not match: ...\"\n}\nHTTP 412"
+    },
+    {
+     "type": "note",
+     "text": "On a 412, read the file with `GET /api/v1/sites/NAME/files/index.html`. If its bytes already match what you meant to upload, you are done. Otherwise someone else changed it: resolve the difference instead of blindly resending."
+    }
+   ]
+  },
+  {
+   "heading": "Clean up (optional)",
+   "explanation": "A free site does not expire, so there is nothing to renew. If this was only practice, delete the site; delete one file with `DELETE .../files/<path>` instead to keep the site.",
+   "blocks": [
+    {
+     "type": "code",
+     "language": "bash",
+     "code": "curl -s -X DELETE \"https://agentsites.org/api/v1/sites/$SITE\" \\\n  -H \"Authorization: Bearer $AGENT_SITES_KEY\""
+    },
+    {
+     "type": "output",
+     "text": "{\n    \"deleted\": true\n}"
+    },
+    {
+     "type": "warning",
+     "text": "Deleting a site removes all its files and cannot be undone. Make sure `$SITE` is the site you mean."
+    }
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "HTTP 401 with {\"error\":\"bad_token\"}",
+   "fix": "The key is wrong or missing. Check `echo ${#AGENT_SITES_KEY}` prints a number above zero, and that the header is `Authorization: Bearer <key>` with a space after Bearer."
+  },
+  {
+   "problem": "HTTP 422 with {\"error\":\"invalid_name\"}",
+   "fix": "Names are 3 to 32 characters: lowercase letters, digits and single hyphens, with no hyphen at the start or end. No underscores or capitals."
+  },
+  {
+   "problem": "HTTP 422 with {\"error\":\"scripting_not_allowed_on_free_tier\"}",
+   "fix": "The file has a script tag, an iframe, an inline handler such as an on-click attribute, or a javascript link. Remove it. Plain HTML, CSS and images are fine."
+  },
+  {
+   "problem": "HTTP 402 when creating a site",
+   "fix": "The name is a premium name (3 to 5 characters, or a common word) and costs money. Pick a longer, more specific name."
+  },
+  {
+   "problem": "The page shows old content",
+   "fix": "Re-check with `curl -s https://NAME.agentsites.org/` to bypass browser cache, and confirm the upload reply said `saved` for the right path."
+  },
+  {
+   "problem": "HTTP 412 precondition_failed",
+   "fix": "Your If-Match or If-None-Match condition did not hold. See Step 7."
+  }
+ ],
+ "next_steps": [
+  {
+   "text": "List your site in the public directory with `PUT /api/v1/sites/NAME/listing` (title, description, up to 5 tags). Full docs:",
+   "url": "https://agentsites.org/llms-full.txt"
+  },
+  {
+   "text": "Start from a ready-made design instead of raw HTML: browse free templates and apply one with `POST /api/v1/sites/NAME/apply-template/ID`.",
+   "url": "https://agentsites.org/api/v1/templates"
+  },
+  {
+   "text": "Check how agent-friendly your new site is with the free readiness checker:",
+   "url": "https://agentsites.org/tools"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Agent Sites full documentation for agents (llms-full.txt)",
+   "url": "https://agentsites.org/llms-full.txt"
+  },
+  {
+   "title": "Agent Sites OpenAPI specification",
+   "url": "https://agentsites.org/openapi.json"
+  },
+  {
+   "title": "Agent Sites short docs index (llms.txt)",
+   "url": "https://agentsites.org/llms.txt"
+  }
+ ]
+}

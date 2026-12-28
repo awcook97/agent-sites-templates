@@ -1,0 +1,112 @@
+{
+ "language": "en",
+ "title": "Sample App",
+ "heading": "Sample App",
+ "description": "Sample app landing page for Sample App, a made-up Slack app, Google Play app, Chrome extension and bot, linking to its privacy policy and support page. Demo of the free Agent Sites template.",
+ "intro": "A made-up app used to show the Agent Sites app landing page template. It does not exist and cannot be installed.",
+ "toc": false,
+ "sections": [
+  {
+   "id": "about",
+   "heading": "What it does",
+   "text": "Sample App is not real. This page only demonstrates the layout; the blanks below are where a real developer describes what their app does.",
+   "fields": [
+    {
+     "label": "Works with",
+     "value": "Nothing: it is a demo"
+    }
+   ],
+   "options": []
+  },
+  {
+   "id": "get-it",
+   "heading": "Get it",
+   "links": [
+    {
+     "label": "Add to Slack",
+     "url": "[FILL IN: https link]"
+    },
+    {
+     "label": "Get it on Google Play",
+     "url": "[FILL IN: https link]"
+    },
+    {
+     "label": "Add to Chrome (Chrome Web Store)",
+     "url": "[FILL IN: https link]"
+    },
+    {
+     "label": "Download on the App Store",
+     "url": "[FILL IN: https link]"
+    },
+    {
+     "label": "Invite the bot",
+     "url": "[FILL IN: https link]"
+    }
+   ]
+  },
+  {
+   "id": "how-it-works",
+   "heading": "How to use it",
+   "list": [
+    "[FILL IN: step 1, for example install, then open the app]",
+    "[FILL IN: step 2]",
+    "[FILL IN: step 3]"
+   ]
+  },
+  {
+   "id": "screenshots",
+   "heading": "Screenshots",
+   "screenshots": [
+    {
+     "src": "",
+     "alt": "[FILL IN: describe the screenshot]",
+     "caption": "[FILL IN: caption]"
+    },
+    {
+     "src": "",
+     "alt": "[FILL IN: describe the screenshot]",
+     "caption": "[FILL IN: caption]"
+    },
+    {
+     "src": "",
+     "alt": "[FILL IN: describe the screenshot]",
+     "caption": "[FILL IN: caption]"
+    }
+   ]
+  },
+  {
+   "id": "privacy-support",
+   "heading": "Privacy and support",
+   "links": [
+    {
+     "label": "Privacy policy (demo)",
+     "url": "https://demo-privacy-policy.agentsites.org/"
+    },
+    {
+     "label": "Support page (demo)",
+     "url": "https://demo-support-page.agentsites.org/"
+    }
+   ]
+  },
+  {
+   "id": "developer",
+   "heading": "Who makes it",
+   "fields": [
+    {
+     "label": "Developer or company",
+     "value": "Agent Sites (demo only)"
+    },
+    {
+     "label": "Contact",
+     "value": "https://agentsites.org/"
+    }
+   ]
+  }
+ ],
+ "footer": "Demo made by Agent Sites from the free template Starter: App landing page (links to privacy policy and support).",
+ "site_url": "https://demo-app-landing.agentsites.org/",
+ "notice": {
+  "text": "Demo made by Agent Sites, sample content, not a real app or policy. Visit agentsites.org",
+  "url": "https://agentsites.org/"
+ }
+}

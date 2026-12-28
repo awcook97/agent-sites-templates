@@ -1,0 +1,33 @@
+/* Theme: edit these variables only. Dark mode follows the visitor's system. */
+:root{--bg:#fff;--surface:#f4f6fb;--text:#16181d;--muted:#586070;--border:#d9deea;--accent:#2b59c3;--accent-text:#fff;--max:44rem;
+--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#12141a;--surface:#1b1e27;--text:#e9ecf3;--muted:#a3abbb;--border:#2d3240;--accent:#7ea2ff;--accent-text:#0b1020}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.65 var(--font)}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-text);padding:.5rem 1rem}
+.skip:focus{left:0}
+a{color:var(--accent)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.demo-note{margin:0;padding:.6rem 1.25rem;background:var(--surface);border-bottom:1px solid var(--border);text-align:center;font-size:.95rem}
+header.site,main,footer.site{max-width:var(--max);margin:0 auto;padding:0 1.25rem}
+header.site{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;justify-content:space-between;padding-top:1.1rem;padding-bottom:1.1rem;border-bottom:1px solid var(--border)}
+.brand{font-weight:700;color:var(--text);text-decoration:none}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1rem}
+main{padding-top:1.5rem;padding-bottom:3rem}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.15;margin:.3em 0 .4em}
+h2{font-size:1.35rem;margin:1.8rem 0 .5rem}
+h3{font-size:1.1rem}
+.lead{font-size:1.1rem;color:var(--muted)}
+.muted,.meta{color:var(--muted)}
+.meta{font-size:.92rem;margin:0}
+ol.reports{list-style:none;padding:0;margin:0}
+ol.reports li{padding:.8rem 0;border-bottom:1px solid var(--border)}
+time{font-variant-numeric:tabular-nums;color:var(--muted);margin-right:.5rem}
+section.report{border-top:1px solid var(--border);margin-top:1.5rem;padding-top:.5rem}
+code,pre{font-family:var(--mono);font-size:.92em}
+pre{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem;overflow-x:auto}
+blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:4px solid var(--border);color:var(--muted)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:.5rem;border-bottom:1px solid var(--border)}
+footer.site{border-top:1px solid var(--border);padding-top:1rem;padding-bottom:2rem;color:var(--muted);font-size:.9rem}
+@media print{.skip,nav{display:none}}

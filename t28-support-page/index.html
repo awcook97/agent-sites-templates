@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support for [FILL IN: app name]</title>
+<meta name="description" content="[FILL IN: one sentence: support page for the app name Slack app, bot, Chrome extension or Android app]">
+<meta property="og:title" content="Support for [FILL IN: app name]">
+<meta property="og:type" content="website">
+<meta property="og:description" content="[FILL IN: one sentence: support page for the app name Slack app, bot, Chrome extension or Android app]">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.png" type="image/png" sizes="48x48">
+<style>
+:root{--bg:#fff;--surface:#f4f6fb;--text:#16181d;--muted:#4f5766;--border:#d3d9e6;--accent:#1d4aa8;--accent-text:#fff;--fill-bg:#fff1b8;--fill-fg:#5c3d00;--fill-b:#b57a00;--hint:#eef2fb;--max:46rem;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#12141a;--surface:#1b1e27;--text:#e9ecf3;--muted:#a9b1c1;--border:#323849;--accent:#8fb0ff;--accent-text:#0b1020;--fill-bg:#4a3600;--fill-fg:#ffe9a8;--fill-b:#e0a526;--hint:#1a2133}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.65 var(--font)}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-text);padding:.5rem 1rem;z-index:9}
+.skip:focus{left:0}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.banner{margin:0;padding:.6rem 1.25rem;background:var(--surface);border-bottom:1px solid var(--border);text-align:center;font-size:.95rem}
+.banner.example{background:var(--fill-bg);color:var(--fill-fg);border-bottom:2px solid var(--fill-b);font-weight:600}
+main,header.top,footer{max-width:var(--max);margin:0 auto;padding-left:1.25rem;padding-right:1.25rem}
+header.top{padding-top:1.5rem}
+main{padding-bottom:2rem}
+h1{font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.15;margin:.2em 0 .4em;overflow-wrap:anywhere}
+h2{font-size:1.35rem;margin:2rem 0 .6rem;padding-top:.5rem;border-top:1px solid var(--border)}
+h3{font-size:1.1rem;margin:1rem 0 .3rem}
+.lead{font-size:1.12rem;color:var(--muted);margin:0 0 1rem}
+mark.fill{background:var(--fill-bg);color:var(--fill-fg);border:1px dashed var(--fill-b);border-radius:4px;padding:0 .3em;font-weight:600;overflow-wrap:anywhere}
+.nolink{overflow-wrap:anywhere}
+nav.toc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.8rem 1.1rem;margin:1.2rem 0}
+nav.toc h2{font-size:1.05rem;margin:0 0 .3rem;padding:0;border:0}
+nav.toc ul{margin:.2rem 0;padding-left:1.3rem}
+nav.toc li{margin:.25rem 0}
+dl.fields{display:grid;grid-template-columns:max-content 1fr;gap:.3rem 1rem;margin:.8rem 0;padding:.9rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:10px}
+dl.fields dt{font-weight:600}
+dl.fields dd{margin:0;overflow-wrap:anywhere}
+ul.options{padding-left:1.3rem}
+ul.options li{margin:.5rem 0}
+ul.options li.undecided{list-style:none;margin-left:-1.3rem;padding:.5rem .7rem;border:1px dashed var(--fill-b);border-radius:8px;background:var(--surface)}
+.hint{margin:.8rem 0;padding:.6rem .9rem;border:1px dashed var(--muted);border-radius:8px;background:var(--hint);font-size:.92rem;color:var(--muted)}
+.hint strong{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+dl.faq dt{font-weight:700;margin-top:1rem}
+dl.faq dd{margin:.2rem 0 0}
+ul.links{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
+ul.links li{margin:0}
+ul.links a,ul.links .nolink{display:inline-block;padding:.5rem .9rem;border:1.5px solid var(--accent);border-radius:8px;text-decoration:none;font-weight:600}
+ul.links .nolink{border-color:var(--fill-b)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1rem;margin:.8rem 0}
+.shots figure{margin:0}
+.shots img,.shots .ph{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:9/16;max-height:22rem;object-fit:contain;border:2px dashed var(--fill-b);border-radius:10px;background:var(--surface);padding:.6rem;text-align:center}
+.shots img{border:1px solid var(--border);padding:0}
+.shots figcaption{font-size:.85rem;color:var(--muted);margin-top:.3rem}
+footer{border-top:1px solid var(--border);padding-top:1rem;padding-bottom:2.5rem;color:var(--muted);font-size:.92rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:520px){main,header.top,footer{padding-left:.9rem;padding-right:.9rem}dl.fields{grid-template-columns:1fr;gap:0}dl.fields dd{margin-bottom:.6rem}}
+@media print{
+@page{margin:16mm}
+:root{--bg:#fff;--surface:#fff;--text:#000;--muted:#333;--border:#999;--accent:#000;--hint:#fff;--fill-bg:#fff;--fill-fg:#000;--fill-b:#000}
+body{font-size:11pt;line-height:1.45}
+.skip,nav.toc{display:none}
+.banner{background:#fff;text-align:left;padding:0 0 .4rem;border-bottom:1px solid #000}
+main,header.top,footer{max-width:none;padding-left:0;padding-right:0}
+a{color:#000;text-decoration:underline}
+main a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;overflow-wrap:anywhere}
+h2,h3{break-after:avoid}
+section,dl.fields,.shots figure{break-inside:avoid}
+ul.links{display:block}ul.links li{margin:.3rem 0}
+ul.links a,ul.links .nolink{border:0;padding:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<h1>Support for <mark class="fill">[FILL IN: app name]</mark></h1>
+<p class="lead">How to get help with <mark class="fill">[FILL IN: app name]</mark>. You do not need to create an account anywhere to contact us.</p>
+<p><strong>Last updated:</strong> <mark class="fill">[FILL IN: date, YYYY-MM-DD]</mark></p>
+</header>
+<nav class="toc" aria-labelledby="toc-h" style="max-width:var(--max);margin-left:auto;margin-right:auto"><h2 id="toc-h">On this page</h2>
+<ul><li><a href="#contact">Contact support</a></li><li><a href="#response-time">Response time</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#report-bug">How to report a bug</a></li><li><a href="#privacy-link">Privacy policy and app page</a></li></ul></nav>
+<main id="main">
+<section id="contact" aria-labelledby="contact-h"><h2 id="contact-h">Contact support</h2>
+<div class="hint" role="note"><strong>Builder note (left out by --strict)</strong><p>Slack: a clear way to get in touch such as an email address or contact form, and support that does not require signing up for an extra account (GitHub issues are fine as an extra channel, not the only one). Apple: the Support URL needs an easy way to contact you.</p></div>
+<dl class="fields">
+<dt>Email</dt><dd><mark class="fill">[FILL IN: support email address]</mark></dd>
+<dt>Contact form (optional)</dt><dd><mark class="fill">[FILL IN: https link, or delete this row]</mark></dd>
+<dt>Other channels (optional)</dt><dd><mark class="fill">[FILL IN: for example public issue tracker, or delete this row]</mark></dd>
+</dl>
+</section>
+<section id="response-time" aria-labelledby="response-time-h"><h2 id="response-time-h">Response time</h2>
+<div class="hint" role="note"><strong>Builder note (left out by --strict)</strong><p>Slack expects support requests to receive a response within 2 business days and may delist apps that do not answer. This template does not state a number for you: write only what you can keep.</p></div>
+<dl class="fields">
+<dt>We aim to reply within</dt><dd><mark class="fill">[FILL IN: response time you can keep]</mark></dd>
+<dt>Support hours and time zone</dt><dd><mark class="fill">[FILL IN: hours and time zone]</mark></dd>
+</dl>
+</section>
+<section id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Frequently asked questions</h2>
+<div class="hint" role="note"><strong>Builder note (left out by --strict)</strong><p>Replace the placeholders with real questions people ask. Delete the ones you do not need.</p></div>
+<dl class="faq">
+<dt><mark class="fill">[FILL IN: How do I install the app?]</mark></dt><dd><mark class="fill">[FILL IN: answer, with the install link]</mark></dd>
+<dt><mark class="fill">[FILL IN: How do I remove or uninstall it?]</mark></dt><dd><mark class="fill">[FILL IN: answer]</mark></dd>
+<dt><mark class="fill">[FILL IN: How do I request deletion of my data?]</mark></dt><dd><mark class="fill">[FILL IN: answer, and link the deletion section of your privacy policy]</mark></dd>
+<dt><mark class="fill">[FILL IN: another common question]</mark></dt><dd><mark class="fill">[FILL IN: answer]</mark></dd>
+</dl>
+</section>
+<section id="report-bug" aria-labelledby="report-bug-h"><h2 id="report-bug-h">How to report a bug</h2>
+<div class="hint" role="note"><strong>Builder note (left out by --strict)</strong><p>Edit the list to match what you actually need from people.</p></div>
+<p>Send bug reports to: <mark class="fill">[FILL IN: email address or issue tracker link]</mark>. Please include:</p>
+<ul><li>What you were trying to do.</li><li>What you expected to happen.</li><li>What happened instead, with any error text.</li><li>The app version and where you use it (for example workspace type, browser, or phone model).</li><li>Do not send passwords or other secrets.</li></ul>
+</section>
+<section id="privacy-link" aria-labelledby="privacy-link-h"><h2 id="privacy-link-h">Privacy policy and app page</h2>
+<div class="hint" role="note"><strong>Builder note (left out by --strict)</strong><p>Slack checks that your support page and privacy policy links are not broken.</p></div>
+<ul class="links"><li><span class="nolink">Privacy policy <mark class="fill">[FILL IN: https link to your privacy policy page]</mark></span></li><li><span class="nolink">App landing page <mark class="fill">[FILL IN: https link to your app landing page]</mark></span></li></ul>
+</section>
+</main>
+<footer><p>Built from a free Agent Sites template. Replace this footer with your own.</p></footer>
+</body>
+</html>
