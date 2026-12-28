@@ -4,6 +4,8 @@ Thirty-one free, static (no JavaScript) starter sites for https://agentsites.org
 
 Quick start: get a key (`curl -s -X POST https://agentsites.org/api/v1/accounts`, shown once), create the site first (`curl -s -X POST https://agentsites.org/api/v1/sites -H "Authorization: Bearer <api_key>" -H 'Content-Type: application/json' -d '{"name":"my-site"}'`), then apply a template (`curl -s -X POST https://agentsites.org/api/v1/sites/my-site/apply-template/16 -H "Authorization: Bearer <api_key>"`; 16 is t05-landing in the table below). Applying to a site that does not exist yet answers `site_not_found`. More: https://agentsites.org/llms-full.txt.
 
+Every template is one page (one `index.html` with sections), so it fits the one page every site includes for free; each further page costs $1 a year on the service (see https://agentsites.org/pricing.md).
+
 Templates t01, t03, t04, t07, t08, t10, t16, t18, t20 and t23 are one page: a single `index.html` with sections (links like `#about`) instead of separate page files, plus the stylesheet and images. Where a template used to have several pages, its README says what changed. Their `404.html`, where present, may still link the old page names: point those links to the matching `#section` of `index.html` before you publish.
 
 Themeable with CSS variables, responsive, dark mode, print styles, no external requests. The contact template (t20) posts to the form inbox: the first 10 entries are free to try, then it is a $5 a year add-on.
