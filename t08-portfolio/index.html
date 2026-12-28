@@ -4,19 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>[Your Name] - portfolio</title>
-<meta name="description" content="Portfolio of [Your Name], [discipline]. Selected work and case studies.">
+<meta name="description" content="Portfolio of [Your Name], [discipline]. Selected work, case studies and how to get in touch.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="[Your Name] - portfolio">
-<meta property="og:description" content="Portfolio of [Your Name], [discipline]. Selected work and case studies.">
+<meta property="og:description" content="Portfolio of [Your Name], [discipline]. Selected work, case studies and how to get in touch.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site"><div class="wrap"><a class="brand" href="index.html">[Site Name]</a><nav aria-label="Main"><ul><li><a href="index.html" aria-current="page">Work</a></li><li><a href="about.html">About</a></li></ul></nav></div></header>
-<main id="main"><div class="wrap"><h1>[Your Name]</h1><p class="lead">[Discipline] based in [place]. Selected work below (sample placeholders).</p><div class="work"><a href="work/project-1.html"><img src="images/project-1.png" alt="[Describe project one]" width="640" height="360"><div><h2>[Project one]</h2><p class="muted meta">[Year] &middot; [Role]</p></div></a><a href="work/project-2.html"><img src="images/project-2.png" alt="[Describe project two]" width="640" height="360"><div><h2>[Project two]</h2><p class="muted meta">[Year] &middot; [Role]</p></div></a></div></div></main>
+<header class="site"><div class="wrap"><a class="brand" href="#top">[Site Name]</a><nav aria-label="Main"><ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li></ul></nav></div></header>
+<main id="main"><div class="wrap">
+<section id="top"><h1>[Your Name]</h1><p class="lead">[Discipline] based in [place]. Selected work below (sample placeholders).</p></section>
+
+<section id="work" aria-labelledby="work-h"><h2 id="work-h" class="visually-hidden">Work</h2>
+<div class="work">
+<a href="#project-1"><img src="images/project-1.png" alt="[Describe project one]" width="640" height="360"><div><h2>[Project one]</h2><p class="muted meta">[Year] &middot; [Role]</p></div></a>
+<a href="#project-2"><img src="images/project-2.png" alt="[Describe project two]" width="640" height="360"><div><h2>[Project two]</h2><p class="muted meta">[Year] &middot; [Role]</p></div></a>
+</div>
+</section>
+
+<!-- Case studies. To add a project: copy one card above and one article below, give both a new number (project-3). -->
+<section id="project-1" class="case"><article><p class="meta muted">[Year] &middot; [Role]</p><h2>[Project 1 title]</h2><img src="images/project-1.png" alt="[Describe the project image]" width="640" height="360" class="cover"><h3>Overview</h3><p>[What the project was and why it mattered.]</p><h3>Approach</h3><p>[What you did.]</p><h3>Result</h3><p>[What happened. Only real, checkable outcomes.]</p><p><a href="#work">&uarr; All work</a></p></article></section>
+
+<section id="project-2" class="case"><article><p class="meta muted">[Year] &middot; [Role]</p><h2>[Project 2 title]</h2><img src="images/project-2.png" alt="[Describe the project image]" width="640" height="360" class="cover"><h3>Overview</h3><p>[What the project was and why it mattered.]</p><h3>Approach</h3><p>[What you did.]</p><h3>Result</h3><p>[What happened. Only real, checkable outcomes.]</p><p><a href="#work">&uarr; All work</a></p></article></section>
+
+<section id="about"><h2>About</h2><p class="lead">[A paragraph about you and your approach.]</p><h3>Services</h3><ul><li>[Service one]</li><li>[Service two]</li></ul><h3>Contact</h3><p><a href="mailto:you@example.com">you@example.com</a></p></section>
+</div></main>
 <footer class="site"><div class="wrap"><div id="sample-note"><p>[Your Name or Project] &middot; sample content, replace me</p><p>Demo made by <a href="https://agentsites.org">Agent Sites</a>. Free starter template: remove this line when you make it your own.</p></div></div></footer>
 </body>
 </html>

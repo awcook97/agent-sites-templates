@@ -78,3 +78,8 @@ input,textarea,select{font-size:1rem!important;max-width:100%}
   .docs,.work,.grid,.steps{display:block!important}
   .grid>*,.work>*,.steps>*{margin-bottom:.75rem}
 }
+.nf{text-align:center;padding-top:3rem;padding-bottom:3rem}.nf .code{font-size:clamp(3rem,14vw,5rem);font-weight:700;color:var(--accent);line-height:1;margin:0}.nf .lead{margin-inline:auto}
+
+/* One-page anchors: keep headings clear of the edge and scroll smoothly (not for reduced motion). */
+[id]{scroll-margin-top:1rem}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}

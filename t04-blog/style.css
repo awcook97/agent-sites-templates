@@ -46,7 +46,7 @@ th{background:var(--surface)}
 footer.site{border-top:1px solid var(--border);padding:1.5rem 0;color:var(--muted);font-size:.92rem}
 footer.site p{margin:.2rem 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.post-list{list-style:none;padding:0}.post-list li{padding:1.1rem 0;border-bottom:1px solid var(--border)}.post-list h2{margin:.1rem 0 .3rem;font-size:1.4rem}.post-list a{text-decoration:none}.post-list a:hover{text-decoration:underline}.meta{color:var(--muted);font-size:.92rem;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}article p,article li{font-size:1.1rem;line-height:1.75}blockquote{margin:1.5rem 0;padding:.25rem 1.25rem;border-left:4px solid var(--accent);color:var(--muted)}
+.post-list{list-style:none;padding:0}.post-list li{padding:1.1rem 0;border-bottom:1px solid var(--border)}.post-list a{text-decoration:none}.post-list a:hover{text-decoration:underline}.meta{color:var(--muted);font-size:.92rem;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}article p,article li{font-size:1.1rem;line-height:1.75}blockquote{margin:1.5rem 0;padding:.25rem 1.25rem;border-left:4px solid var(--accent);color:var(--muted)}
 /* Phone and print pass: comfortable tap targets on touch screens, clean black-on-white print. */
 nav a,.brand,header.site .brand{display:inline-flex;align-items:center;min-height:44px}
 nav ul{gap:0 .5rem}
@@ -78,3 +78,14 @@ input,textarea,select{font-size:1rem!important;max-width:100%}
   .docs,.work,.grid,.steps{display:block!important}
   .grid>*,.work>*,.steps>*{margin-bottom:.75rem}
 }
+.nf{text-align:center;padding-top:3rem;padding-bottom:3rem}.nf .code{font-size:clamp(3rem,14vw,5rem);font-weight:700;color:var(--accent);line-height:1;margin:0}.nf .lead{margin-inline:auto}
+/* One-page additions: anchors, sections */
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.visually-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.post-list h3{margin:.1rem 0 .3rem;font-size:1.4rem}
+article.post{padding:2rem 0;border-top:1px solid var(--border)}
+article.post:target,#about:target{outline:none}
+#about{padding-top:2rem;border-top:1px solid var(--border);margin-top:1rem}
+#about h2{margin-top:0}
+.post-list{margin-bottom:0}.post-list li:last-child{border-bottom:0}

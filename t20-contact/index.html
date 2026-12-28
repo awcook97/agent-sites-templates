@@ -22,7 +22,6 @@
 <h1>Contact</h1><p class="lead">Send a message using the form below.</p>
 <div class="card" role="note"><strong>Setup needed:</strong> this form posts to <code>/_form</code>, which only works after you buy the Agent Sites form inbox for this site ($5/year): <code>POST /api/v1/sites/{name}/forms</code>. Read messages with <code>GET /api/v1/sites/{name}/submissions</code>. Delete this box when it is live. Without the add-on, submissions are refused.</div>
 <form method="post" action="/_form" style="margin-top:1.5rem">
-<input type="hidden" name="_redirect" value="/thanks.html">
 <p style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave empty <input name="_hp" tabindex="-1" autocomplete="off"></label></p>
 <p><label for="name">Name</label><br><input id="name" name="name" required autocomplete="name" style="width:100%;padding:.6rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);color:var(--text);font:inherit"></p>
 <p><label for="email">Email (so we can reply)</label><br><input id="email" name="email" type="email" required autocomplete="email" style="width:100%;padding:.6rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);color:var(--text);font:inherit"></p>

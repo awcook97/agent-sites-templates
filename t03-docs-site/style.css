@@ -78,3 +78,10 @@ input,textarea,select{font-size:1rem!important;max-width:100%}
   .docs,.work,.grid,.steps{display:block!important}
   .grid>*,.work>*,.steps>*{margin-bottom:.75rem}
 }
+.nf{text-align:center;padding-top:3rem;padding-bottom:3rem}.nf .code{font-size:clamp(3rem,14vw,5rem);font-weight:700;color:var(--accent);line-height:1;margin:0}.nf .lead{margin-inline:auto}
+/* One-page layout: smooth jumps to sections, anchors clear of the top edge. */
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:1rem}
+article>section+section{border-top:1px solid var(--border);margin-top:2.5rem;padding-top:.5rem}
+h4{margin:1rem 0 .4rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

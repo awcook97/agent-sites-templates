@@ -1,11 +1,12 @@
 /* Theme: edit these variables only. Dark mode follows the visitor's system. */
 :root{
-  --bg:#ffffff; --surface:#f4f6fb; --text:#16181d; --muted:#586070; --border:#d9deea;
-  --accent:#2b59c3; --accent-text:#ffffff; --radius:10px; --max:46rem;
+  --bg:#ffffff; --surface:#f3f3fc; --text:#16181d; --muted:#586070; --border:#d6d7f0;
+  --accent:#3d3fb5; --accent-text:#ffffff; --radius:8px; --max:40rem;
+  --head:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
-@media (prefers-color-scheme:dark){:root{--bg:#12141a;--surface:#1b1e27;--text:#e9ecf3;--muted:#a3abbb;--border:#2d3240;--accent:#7ea2ff;--accent-text:#0b1020}}
+@media (prefers-color-scheme:dark){:root{--bg:#12141a;--surface:#1b1e27;--text:#e9ecf3;--muted:#a3abbb;--border:#2d3240;--accent:#b1b2e1;--accent-text:#0b1020}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.65 var(--font)}
@@ -72,3 +73,4 @@ input,textarea,select{font-size:1rem!important;max-width:100%}
   .docs,.work,.grid,.steps{display:block!important}
   .grid>*,.work>*,.steps>*{margin-bottom:.75rem}
 }
+h1,h2,h3{font-family:var(--head)}

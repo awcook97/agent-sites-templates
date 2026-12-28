@@ -31,3 +31,7 @@ table{width:100%;border-collapse:collapse}
 th,td{text-align:left;padding:.5rem;border-bottom:1px solid var(--border)}
 footer.site{border-top:1px solid var(--border);padding-top:1rem;padding-bottom:2rem;color:var(--muted);font-size:.9rem}
 @media print{.skip,nav{display:none}}
+section.report{scroll-margin-top:1rem}
+section.report h2{margin:.4rem 0 .2rem}
+section.report h2 a{color:var(--text);text-decoration:none}
+section.report .body h2{font-size:1.1rem}
